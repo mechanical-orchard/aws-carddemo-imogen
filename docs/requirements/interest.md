@@ -60,6 +60,11 @@ here, and correcting it is a change in behavior for the business to decide. A re
 marked *differs from the original* describes something the Java does differently on purpose;
 [known differences](../known-differences.md) gives the reason.
 
+A requirement marked *changed from the original* is one the business decided to change after
+the Java replaced the original. From then on the requirement, not the original, says what is
+right: its tests check the Java against the figures written in them, and compare the Java with
+the original on everything else.
+
 ## Starting a run
 
 **INTCALC-A1** If the category-balance, card cross-reference, rate or account file cannot be opened, then the interest job shall print a line starting `ERROR OPENING` and cancel the run before the interest job reads any category balance.
@@ -263,7 +268,7 @@ marked *differs from the original* describes something the Java does differently
 
 </details>
 
-**INTCALC-E2** The interest job shall not update the last account in the category-balance file: the interest total of that account is not added to its current balance, and its cycle credit and cycle debit are not cleared. *Kept as the original behaves.*
+**INTCALC-E2** When the interest job has read the last category balance, the interest job shall update the account that balance belongs to: the interest total of that account is added to its current balance, and its cycle credit and cycle debit are set to zero. *Changed from the original.*
 
 <details>
 <summary>Tests that show this</summary>

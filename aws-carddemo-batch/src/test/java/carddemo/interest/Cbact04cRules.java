@@ -12,7 +12,9 @@ import java.util.Map;
  *
  * <p>A requirement that ends "(kept as the original behaves)" describes something the original
  * program does that looks unintended and that the Java does too, on purpose. One that ends
- * "(differs from the original)" describes something the Java does differently, on purpose.
+ * "(differs from the original)" describes something the Java does differently, on purpose. One
+ * that ends "(changed from the original)" was changed after the Java replaced the original: the
+ * requirement, and no longer the original, says what is right there.
  */
 public final class Cbact04cRules {
 
@@ -128,10 +130,10 @@ public final class Cbact04cRules {
           + " to that account's current balance.";
 
   public static final String E2 =
-      "INTCALC-E2: The interest job shall not update the last account in the category-"
-          + "balance file: the interest total of that account is not added to its current"
-          + " balance, and its cycle credit and cycle debit are not cleared. (kept as the original"
-          + " behaves)";
+      "INTCALC-E2: When the interest job has read the last category balance, the interest"
+          + " job shall update the account that balance belongs to: the interest total of that"
+          + " account is added to its current balance, and its cycle credit and cycle debit are"
+          + " set to zero. (changed from the original)";
 
   public static final String E3 =
       "INTCALC-E3: When the interest job adds an account's interest total to its current"

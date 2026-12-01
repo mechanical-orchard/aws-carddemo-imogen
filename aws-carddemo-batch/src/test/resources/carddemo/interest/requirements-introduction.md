@@ -59,3 +59,8 @@ does that looks unintended. The Java does the same on purpose: the original is t
 here, and correcting it is a change in behavior for the business to decide. A requirement
 marked *differs from the original* describes something the Java does differently on purpose;
 [known differences](../known-differences.md) gives the reason.
+
+A requirement marked *changed from the original* is one the business decided to change after
+the Java replaced the original. From then on the requirement, not the original, says what is
+right: its tests check the Java against the figures written in them, and compare the Java with
+the original on everything else.

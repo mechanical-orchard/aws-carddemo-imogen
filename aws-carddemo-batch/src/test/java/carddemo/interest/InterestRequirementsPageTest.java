@@ -37,6 +37,7 @@ class InterestRequirementsPageTest {
   private static final String ID_PREFIX = "INTCALC-";
   private static final String KEPT = " (kept as the original behaves)";
   private static final String DIFFERS = " (differs from the original)";
+  private static final String CHANGED = " (changed from the original)";
   private static final List<String> TEST_CLASSES =
       List.of("CBACT04CVerifyTest", "IntcalcJobIntegrationTest");
 
@@ -84,12 +85,15 @@ class InterestRequirementsPageTest {
       } else if (text.endsWith(DIFFERS)) {
         text = text.substring(0, text.length() - DIFFERS.length());
         note = " *Differs from the original.*";
+      } else if (text.endsWith(CHANGED)) {
+        text = text.substring(0, text.length() - CHANGED.length());
+        note = " *Changed from the original.*";
       }
       assertThat(text)
           .as("requirement %s is a sentence that says what the job shall do", name)
           .contains(" shall ")
           .endsWith(".")
-          .doesNotContain("(kept", "(differs");
+          .doesNotContain("(kept", "(differs", "(changed");
       page.append("\n**").append(ID_PREFIX).append(name).append("** ").append(text).append(note).append("\n");
       page.append("\n<details>\n<summary>Tests that show this</summary>\n\n");
       shownBy.get(name).forEach((testClass, tests) ->
