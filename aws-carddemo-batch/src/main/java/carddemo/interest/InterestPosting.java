@@ -19,8 +19,8 @@ import java.util.Optional;
 /**
  * Charges a month's interest on every category balance, account by account: one interest
  * transaction for each balance charged, and each account's total posted to its balance when the
- * run moves on to the next account. Replaces program CBACT04C, the one program step of job
- * INTCALC.
+ * run moves on to the next account or reaches the end of the balances. Replaces program CBACT04C,
+ * the one program step of job INTCALC.
  */
 final class InterestPosting implements Program {
 
@@ -63,8 +63,8 @@ final class InterestPosting implements Program {
             transactionIds.next(), interest, RecordTimestamp.now(context, clock)));
       }
     }
-    // The original posts an account's interest only when the next account begins, so the last
-    // account's interest is never posted.
+    // An account's interest is posted when the next account begins; the last account's, here.
+    postInterest(current, files);
     OperatorConsole.printEnd();
   }
 
