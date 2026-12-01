@@ -1,0 +1,25 @@
+manifest-version = 1
+
+[project]
+out-dir = "build"
+bin-subdir = false
+
+[toolchains.cobol]
+adapter = "mocobc"
+codepage = "37"
+coverage = true
+
+[defaults.cobol]
+copypaths = [
+    "../cpy",
+    "../../../../../../../mainframe-src/app/cpy",
+]
+
+[modules.cbstm03a]
+src = "../cbl"
+toolchain = "cobol"
+programs = ["CBSTM03A", "CBSTM03B"]
+
+[targets.cbstm03a]
+output = "CBSTM03A"
+programs = ["CBSTM03A", "CBSTM03B"]

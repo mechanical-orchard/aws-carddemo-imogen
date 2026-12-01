@@ -1,0 +1,21 @@
+# COUSR02C rewrites one record of USRSEC (UPDATE-USER-SEC-FILE): Enter fetches the user whose id is
+# in USRIDIN, F5 saves the four other fields to that user. In AWS's sample file USER0002 is AJITH
+# KUMAR and USER0003 is LAURITZ ALME.
+record_file: USRSEC
+record_a: "USER0002"
+record_b: "USER0003"
+# No key_fields: USRIDIN is the first input of the form and stays open for typing after a fetch.
+# The save reads and rewrites the user whose id is in it when F5 is pressed (UPDATE-USER-INFO moves
+# USRIDINI to the key of the read), so a save sent with another id is an ordinary use of the screen:
+# the original carries it out for that user, and there is no fetched key for it to be refused against.
+load_a:
+  - {USRIDIN: "USER0002", key: ENTER}
+load_b:
+  - {USRIDIN: "USER0003", key: ENTER}
+save:
+  - {FNAME: "ARJUN", key: F5}
+success: "User USER0002 has been updated ..."
+# Enter with no user id fetches nobody.
+error:
+  post: {USRIDIN: "", key: ENTER}
+  message: "User ID can NOT be empty..."

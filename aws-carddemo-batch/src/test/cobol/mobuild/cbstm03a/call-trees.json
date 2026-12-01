@@ -1,0 +1,565 @@
+{
+  "CallTrees": [
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBSTM03A",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBSTM03A.CBL",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBSTM03A.CBL:0:0",
+      "OnDiskPath": "../cbl/CBSTM03A.CBL",
+      "ContentHash": "sha256:23c8753b6b4e0c24d4560c83861fe8162626bab195faec0fe88cf80b8bf432b5",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 840,
+        "NumLinesWithComment": 1024,
+        "NumLinesNoCopybook": 784,
+        "NumLinesNoCopybookWithComment": 925,
+        "CyclomaticComplexity": 85,
+        "ComplexityContribution": 817
+      },
+      "CobolBindings": {
+        "ProgramID": "CBSTM03A",
+        "DDAssignments": [
+          {
+            "Variable": "STMT-FILE",
+            "DDNames": [
+              "STMTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-STMTFILE-REC",
+                "Range": "file://cbl/CBSTM03A.CBL:45:0-45:0"
+              },
+              {
+                "Name": "ST-LINE12",
+                "Range": "file://cbl/CBSTM03A.CBL:126:0-127:0"
+              },
+              {
+                "Name": "ST-LINE14A",
+                "Range": "file://cbl/CBSTM03A.CBL:138:0-142:0"
+              },
+              {
+                "Name": "ST-LINE15",
+                "Range": "file://cbl/CBSTM03A.CBL:143:0-146:0"
+              },
+              {
+                "Name": "ST-LINE0",
+                "Range": "file://cbl/CBSTM03A.CBL:86:0-89:0"
+              },
+              {
+                "Name": "ST-LINE1",
+                "Range": "file://cbl/CBSTM03A.CBL:90:0-92:0"
+              },
+              {
+                "Name": "ST-LINE2",
+                "Range": "file://cbl/CBSTM03A.CBL:93:0-95:0"
+              },
+              {
+                "Name": "ST-LINE3",
+                "Range": "file://cbl/CBSTM03A.CBL:96:0-98:0"
+              },
+              {
+                "Name": "ST-LINE4",
+                "Range": "file://cbl/CBSTM03A.CBL:99:0-100:0"
+              },
+              {
+                "Name": "ST-LINE5",
+                "Range": "file://cbl/CBSTM03A.CBL:101:0-102:0"
+              },
+              {
+                "Name": "ST-LINE6",
+                "Range": "file://cbl/CBSTM03A.CBL:103:0-106:0"
+              },
+              {
+                "Name": "ST-LINE7",
+                "Range": "file://cbl/CBSTM03A.CBL:107:0-110:0"
+              },
+              {
+                "Name": "ST-LINE8",
+                "Range": "file://cbl/CBSTM03A.CBL:111:0-115:0"
+              },
+              {
+                "Name": "ST-LINE9",
+                "Range": "file://cbl/CBSTM03A.CBL:116:0-119:0"
+              },
+              {
+                "Name": "ST-LINE10",
+                "Range": "file://cbl/CBSTM03A.CBL:120:0-121:0"
+              },
+              {
+                "Name": "ST-LINE11",
+                "Range": "file://cbl/CBSTM03A.CBL:122:0-125:0"
+              },
+              {
+                "Name": "ST-LINE13",
+                "Range": "file://cbl/CBSTM03A.CBL:128:0-131:0"
+              },
+              {
+                "Name": "ST-LINE14",
+                "Range": "file://cbl/CBSTM03A.CBL:132:0-137:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:39:11"
+          },
+          {
+            "Variable": "HTML-FILE",
+            "DDNames": [
+              "HTMLFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-HTMLFILE-REC",
+                "Range": "file://cbl/CBSTM03A.CBL:47:0-47:0"
+              },
+              {
+                "Name": "HTML-FIXED-LN",
+                "Range": "file://cbl/CBSTM03A.CBL:149:0-211:0"
+              },
+              {
+                "Name": "HTML-L11",
+                "Range": "file://cbl/CBSTM03A.CBL:212:0-216:0"
+              },
+              {
+                "Name": "HTML-ADDR-LN",
+                "Range": "file://cbl/CBSTM03A.CBL:221:0-221:0"
+              },
+              {
+                "Name": "HTML-BSIC-LN",
+                "Range": "file://cbl/CBSTM03A.CBL:222:0-222:0"
+              },
+              {
+                "Name": "HTML-TRAN-LN",
+                "Range": "file://cbl/CBSTM03A.CBL:223:0-223:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:40:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "COSTM01",
+            "Language": "COBOL",
+            "Key": "file://cpy/COSTM01.CPY",
+            "OnDiskPath": "cpy/COSTM01.CPY",
+            "ContentHash": "sha256:108170f314aa951281fdda321c4609c89638caee8d4d7085d08cdca5dc6bec36",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:51:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 17,
+            "NumLinesWithComment": 39
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:53:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CUSTREC",
+            "Language": "COBOL",
+            "Key": "file://cpy/CUSTREC.cpy",
+            "OnDiskPath": "cpy/CUSTREC.cpy",
+            "ContentHash": "sha256:e99cac3bc5e53cec94556bba27268ea5f952bd1d75cdbf48b0a8309efb843cf7",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:55:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 20,
+            "NumLinesWithComment": 27
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBSTM03A.CBL:57:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBSTM03A.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03A.CBL:39:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBSTM03A.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03A.CBL:40:11"
+        }
+      ],
+      "Children": [
+        {
+          "ArtifactKind": "PROGRAM",
+          "ShortName": "CBSTM03B",
+          "Language": "COBOL",
+          "Key": "file://cbl/CBSTM03B.CBL",
+          "Context": "COBOL",
+          "CallSite": "file://cbl/CBSTM03A.CBL:351:16",
+          "OnDiskPath": "cbl/CBSTM03B.CBL",
+          "ContentHash": "sha256:ac004f7f40dcb3f2a14dfb83a743f83fed9383675bc93452f3424c40cb6475a7",
+          "Charset": "UTF-8",
+          "CallFrameType": "Invocation",
+          "InvocationOperation": "CALL",
+          "Complexity": {
+            "NumLines": 162,
+            "NumLinesWithComment": 231,
+            "NumLinesNoCopybook": 162,
+            "NumLinesNoCopybookWithComment": 231,
+            "CyclomaticComplexity": 23,
+            "ComplexityContribution": 196
+          },
+          "CobolBindings": {
+            "ProgramID": "CBSTM03B",
+            "DDAssignments": [
+              {
+                "Variable": "TRNX-FILE",
+                "VSAMType": "KSDS",
+                "DDNames": [
+                  "TRNXFILE"
+                ],
+                "RecordVariables": [
+                  {
+                    "Name": "FD-TRNXFILE-REC",
+                    "Range": "file://cbl/CBSTM03B.CBL:59:0-63:0"
+                  },
+                  {
+                    "Name": "LK-M03B-FLDT",
+                    "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+                  }
+                ],
+                "Mode": "INPUT",
+                "Coordinates": "file://cbl/CBSTM03B.CBL:31:11"
+              },
+              {
+                "Variable": "XREF-FILE",
+                "VSAMType": "KSDS",
+                "DDNames": [
+                  "XREFFILE"
+                ],
+                "RecordVariables": [
+                  {
+                    "Name": "FD-XREFFILE-REC",
+                    "Range": "file://cbl/CBSTM03B.CBL:66:0-68:0"
+                  },
+                  {
+                    "Name": "LK-M03B-FLDT",
+                    "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+                  }
+                ],
+                "Mode": "INPUT",
+                "Coordinates": "file://cbl/CBSTM03B.CBL:37:11"
+              },
+              {
+                "Variable": "CUST-FILE",
+                "VSAMType": "KSDS",
+                "DDNames": [
+                  "CUSTFILE"
+                ],
+                "RecordVariables": [
+                  {
+                    "Name": "FD-CUSTFILE-REC",
+                    "Range": "file://cbl/CBSTM03B.CBL:71:0-73:0"
+                  },
+                  {
+                    "Name": "LK-M03B-FLDT",
+                    "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+                  }
+                ],
+                "Mode": "INPUT",
+                "Coordinates": "file://cbl/CBSTM03B.CBL:43:11"
+              },
+              {
+                "Variable": "ACCT-FILE",
+                "VSAMType": "KSDS",
+                "DDNames": [
+                  "ACCTFILE"
+                ],
+                "RecordVariables": [
+                  {
+                    "Name": "FD-ACCTFILE-REC",
+                    "Range": "file://cbl/CBSTM03B.CBL:76:0-78:0"
+                  },
+                  {
+                    "Name": "LK-M03B-FLDT",
+                    "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+                  }
+                ],
+                "Mode": "INPUT",
+                "Coordinates": "file://cbl/CBSTM03B.CBL:49:11"
+              }
+            ]
+          },
+          "DataFlows": [
+            {
+              "Type": "read",
+              "Caller": "file://cbl/CBSTM03B.CBL",
+              "CallerContext": "COBOL",
+              "CallerCoordinates": "file://cbl/CBSTM03B.CBL:31:11"
+            },
+            {
+              "Type": "read",
+              "Caller": "file://cbl/CBSTM03B.CBL",
+              "CallerContext": "COBOL",
+              "CallerCoordinates": "file://cbl/CBSTM03B.CBL:37:11"
+            },
+            {
+              "Type": "read",
+              "Caller": "file://cbl/CBSTM03B.CBL",
+              "CallerContext": "COBOL",
+              "CallerCoordinates": "file://cbl/CBSTM03B.CBL:43:11"
+            },
+            {
+              "Type": "read",
+              "Caller": "file://cbl/CBSTM03B.CBL",
+              "CallerContext": "COBOL",
+              "CallerCoordinates": "file://cbl/CBSTM03B.CBL:49:11"
+            }
+          ],
+          "Warnings": [
+            {
+              "Message": "failed to fetch: could not find DD group named TRNXFILE",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "Failed to fetch DD references with DDName TRNXFILE for variable TRNX-FILE for file://cbl/CBSTM03B.CBL",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "failed to fetch: could not find DD group named XREFFILE",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREF-FILE for file://cbl/CBSTM03B.CBL",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "failed to fetch: could not find DD group named CUSTFILE",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "Failed to fetch DD references with DDName CUSTFILE for variable CUST-FILE for file://cbl/CBSTM03B.CBL",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "failed to fetch: could not find DD group named ACCTFILE",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            },
+            {
+              "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCT-FILE for file://cbl/CBSTM03B.CBL",
+              "Coordinates": "file://cbl/CBSTM03A.CBL:351:16"
+            }
+          ]
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named STMTFILE",
+          "Coordinates": "file://cbl/CBSTM03A.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName STMTFILE for variable STMT-FILE for file://cbl/CBSTM03A.CBL",
+          "Coordinates": "file://cbl/CBSTM03A.CBL:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named HTMLFILE",
+          "Coordinates": "file://cbl/CBSTM03A.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName HTMLFILE for variable HTML-FILE for file://cbl/CBSTM03A.CBL",
+          "Coordinates": "file://cbl/CBSTM03A.CBL:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBSTM03B",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBSTM03B.CBL",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBSTM03B.CBL:0:0",
+      "OnDiskPath": "../cbl/CBSTM03B.CBL",
+      "ContentHash": "sha256:ac004f7f40dcb3f2a14dfb83a743f83fed9383675bc93452f3424c40cb6475a7",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 162,
+        "NumLinesWithComment": 231,
+        "NumLinesNoCopybook": 162,
+        "NumLinesNoCopybookWithComment": 231,
+        "CyclomaticComplexity": 23,
+        "ComplexityContribution": 196
+      },
+      "CobolBindings": {
+        "ProgramID": "CBSTM03B",
+        "DDAssignments": [
+          {
+            "Variable": "TRNX-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TRNXFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRNXFILE-REC",
+                "Range": "file://cbl/CBSTM03B.CBL:59:0-63:0"
+              },
+              {
+                "Name": "LK-M03B-FLDT",
+                "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBSTM03B.CBL:31:11"
+          },
+          {
+            "Variable": "XREF-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "XREFFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-XREFFILE-REC",
+                "Range": "file://cbl/CBSTM03B.CBL:66:0-68:0"
+              },
+              {
+                "Name": "LK-M03B-FLDT",
+                "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBSTM03B.CBL:37:11"
+          },
+          {
+            "Variable": "CUST-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CUSTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-CUSTFILE-REC",
+                "Range": "file://cbl/CBSTM03B.CBL:71:0-73:0"
+              },
+              {
+                "Name": "LK-M03B-FLDT",
+                "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBSTM03B.CBL:43:11"
+          },
+          {
+            "Variable": "ACCT-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "ACCTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-ACCTFILE-REC",
+                "Range": "file://cbl/CBSTM03B.CBL:76:0-78:0"
+              },
+              {
+                "Name": "LK-M03B-FLDT",
+                "Range": "file://cbl/CBSTM03B.CBL:112:0-112:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBSTM03B.CBL:49:11"
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBSTM03B.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03B.CBL:31:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBSTM03B.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03B.CBL:37:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBSTM03B.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03B.CBL:43:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBSTM03B.CBL",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBSTM03B.CBL:49:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named TRNXFILE",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRNXFILE for variable TRNX-FILE for file://cbl/CBSTM03B.CBL",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named XREFFILE",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREF-FILE for file://cbl/CBSTM03B.CBL",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named CUSTFILE",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CUSTFILE for variable CUST-FILE for file://cbl/CBSTM03B.CBL",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTFILE",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCT-FILE for file://cbl/CBSTM03B.CBL",
+          "Coordinates": "file://cbl/CBSTM03B.CBL:0:0"
+        }
+      ]
+    }
+  ],
+  "DebugInformation": {}
+}

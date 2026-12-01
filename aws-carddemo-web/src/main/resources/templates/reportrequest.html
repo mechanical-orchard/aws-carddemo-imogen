@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- The form that asks for a transaction report. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Transaction reports', ~{::main})}">
+<body>
+<main>
+  <h1>Transaction Reports</h1>
+  <p class="choice"><span th:replace="~{fields :: inputField(${form.monthly}, 'Monthly (Current Month)')}"></span></p>
+  <p class="choice"><span th:replace="~{fields :: inputField(${form.yearly}, 'Yearly (Current Year)')}"></span></p>
+  <p class="choice"><span th:replace="~{fields :: inputField(${form.custom}, 'Custom (Date Range)')}"></span></p>
+  <div class="form">
+    <p>
+      <span class="caption">Start Date :</span>
+      <span th:replace="~{fields :: compactField(${form.startMonth}, 'Start date, month')}"></span>
+      <span class="caption">/</span>
+      <span th:replace="~{fields :: compactField(${form.startDay}, 'Start date, day')}"></span>
+      <span class="caption">/</span>
+      <span th:replace="~{fields :: compactField(${form.startYear}, 'Start date, year')}"></span>
+      <span class="caption">(MM/DD/YYYY)</span>
+    </p>
+    <p>
+      <span class="caption">End Date :</span>
+      <span th:replace="~{fields :: compactField(${form.endMonth}, 'End date, month')}"></span>
+      <span class="caption">/</span>
+      <span th:replace="~{fields :: compactField(${form.endDay}, 'End date, day')}"></span>
+      <span class="caption">/</span>
+      <span th:replace="~{fields :: compactField(${form.endYear}, 'End date, year')}"></span>
+      <span class="caption">(MM/DD/YYYY)</span>
+    </p>
+  </div>
+  <p>
+    <span th:replace="~{fields :: inputField(${form.confirmation}, 'The Report will be submitted for printing. Please confirm:')}"></span>
+    <span class="caption">(Y/N)</span>
+  </p>
+</main>
+</body>
+</html>

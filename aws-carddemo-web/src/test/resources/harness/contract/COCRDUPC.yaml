@@ -1,0 +1,28 @@
+# COCRDUPC rewrites one card record (CARDDAT) in 9200-WRITE-PROCESSING: Enter with an account and
+# a card number shows the card, Enter with changes validates them, F5 saves. In AWS's sample data
+# card 9680294154603697 belongs to account 00000000001 (Immanuel Kessler, expiry 2025-05-20) and
+# card 0923877193247330 to account 00000000002 (Enrico Rosenbaum, expiry 2024-08-11).
+record_file: CARDDAT
+record_a: "9680294154603697"
+record_b: "0923877193247330"
+# The card number is the key of the record (9100-GETCARD-BYACCTCARD reads by it alone). From the
+# page that shows the card on, ACCTSID and CARDSID are protected (3300-SETUP-SCREEN-ATTRS), so a
+# save cannot name another card than the one that was fetched.
+key_fields: [CARDSID]
+key_value_b: "0923877193247330"
+load_a:
+  - {ACCTSID: "00000000001", CARDSID: "9680294154603697", key: ENTER}
+load_b:
+  - {ACCTSID: "00000000002", CARDSID: "0923877193247330", key: ENTER}
+# The first step moves the expiry month from 05 to 06 and is answered with 'Changes validated.Press
+# F5 to save'; the second step saves. The record then holds the expiry date 2025-06-20.
+save:
+  - {EXPMON: "06", key: ENTER}
+  - {key: F5}
+# After a save ERRMSG is empty: the confirmation 'Changes committed to database' is shown in
+# INFOMSG (3250-SETUP-INFOMSG).
+success: ""
+# Enter with neither number looks nothing up.
+error:
+  post: {ACCTSID: "", CARDSID: "", key: ENTER}
+  message: "No input received"

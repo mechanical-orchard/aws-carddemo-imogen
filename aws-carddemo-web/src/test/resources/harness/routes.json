@@ -1,0 +1,354 @@
+{
+ "signon_program": "COSGN00C",
+ "root": "/signon",
+ "routes": [
+  {
+   "program": "COSGN00C",
+   "transid": "CC00",
+   "url": "/signon",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [],
+   "mapset": "COSGN00",
+   "map": "COSGN0A",
+   "keys_advertised": {
+    "ENTER": "Sign-on",
+    "F3": "Exit"
+   }
+  },
+  {
+   "program": "COMEN01C",
+   "transid": "CM00",
+   "url": "/menu",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [],
+   "mapset": "COMEN01",
+   "map": "COMEN1A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Exit"
+   }
+  },
+  {
+   "program": "COADM01C",
+   "transid": "CA00",
+   "url": "/admin",
+   "access": "admin",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [],
+   "mapset": "COADM01",
+   "map": "COADM1A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Exit"
+   }
+  },
+  {
+   "program": "COUSR00C",
+   "transid": "CU00",
+   "url": "/admin/users",
+   "access": "admin",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F7",
+    "F8"
+   ],
+   "writes": [],
+   "mapset": "COUSR00",
+   "map": "COUSR0A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Back",
+    "F7": "Backward",
+    "F8": "Forward"
+   }
+  },
+  {
+   "program": "COUSR01C",
+   "transid": "CU01",
+   "url": "/admin/users/add",
+   "access": "admin",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4"
+   ],
+   "writes": [
+    "WRITE"
+   ],
+   "mapset": "COUSR01",
+   "map": "COUSR1A",
+   "keys_advertised": {
+    "ENTER": "Add User",
+    "F3": "Back",
+    "F4": "Clear",
+    "F12": "Exit"
+   }
+  },
+  {
+   "program": "COUSR02C",
+   "transid": "CU02",
+   "url": "/admin/users/update",
+   "access": "admin",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4",
+    "F5",
+    "F12"
+   ],
+   "writes": [
+    "REWRITE"
+   ],
+   "mapset": "COUSR02",
+   "map": "COUSR2A",
+   "keys_advertised": {
+    "ENTER": "Fetch",
+    "F3": "Save&Exit",
+    "F4": "Clear",
+    "F5": "Save",
+    "F12": "Cancel"
+   }
+  },
+  {
+   "program": "COUSR03C",
+   "transid": "CU03",
+   "url": "/admin/users/delete",
+   "access": "admin",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4",
+    "F5",
+    "F12"
+   ],
+   "writes": [
+    "DELETE"
+   ],
+   "mapset": "COUSR03",
+   "map": "COUSR3A",
+   "keys_advertised": {
+    "ENTER": "Fetch",
+    "F3": "Back",
+    "F4": "Clear",
+    "F5": "Delete"
+   }
+  },
+  {
+   "program": "COTRN00C",
+   "transid": "CT00",
+   "url": "/transactions",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F7",
+    "F8"
+   ],
+   "writes": [],
+   "mapset": "COTRN00",
+   "map": "COTRN0A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Back",
+    "F7": "Backward",
+    "F8": "Forward"
+   }
+  },
+  {
+   "program": "COTRN01C",
+   "transid": "CT01",
+   "url": "/transactions/view",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "writes": [],
+   "mapset": "COTRN01",
+   "map": "COTRN1A",
+   "keys_advertised": {
+    "ENTER": "Fetch",
+    "F3": "Back",
+    "F4": "Clear",
+    "F5": "Browse Tran."
+   }
+  },
+  {
+   "program": "COCRDLIC",
+   "transid": "CCLI",
+   "url": "/cards",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F7",
+    "F8"
+   ],
+   "writes": [],
+   "mapset": "COCRDLI",
+   "map": "CCRDLIA",
+   "keys_advertised": {
+    "F3": "Exit",
+    "F7": "Backward",
+    "F8": "Forward"
+   }
+  },
+  {
+   "program": "COCRDSLC",
+   "transid": "CCDL",
+   "url": "/cards/view",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [],
+   "mapset": "COCRDSL",
+   "map": "CCRDSLA",
+   "keys_advertised": {
+    "ENTER": "Search Cards",
+    "F3": "Exit"
+   }
+  },
+  {
+   "program": "COACTVWC",
+   "transid": "CAVW",
+   "url": "/accounts/view",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [],
+   "mapset": "COACTVW",
+   "map": "CACTVWA",
+   "keys_advertised": {
+    "F3": "Exit"
+   }
+  },
+  {
+   "program": "COBIL00C",
+   "transid": "CB00",
+   "url": "/bill-payment",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4"
+   ],
+   "writes": [
+    "REWRITE",
+    "WRITE"
+   ],
+   "mapset": "COBIL00",
+   "map": "COBIL0A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Back",
+    "F4": "Clear"
+   }
+  },
+  {
+   "program": "CORPT00C",
+   "transid": "CR00",
+   "url": "/reports",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3"
+   ],
+   "writes": [
+    "WRITEQ"
+   ],
+   "mapset": "CORPT00",
+   "map": "CORPT0A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Back"
+   }
+  },
+  {
+   "program": "COCRDUPC",
+   "transid": "CCUP",
+   "url": "/cards/update",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F5",
+    "F12"
+   ],
+   "writes": [
+    "REWRITE"
+   ],
+   "mapset": "COCRDUP",
+   "map": "CCRDUPA",
+   "keys_advertised": {
+    "ENTER": "Process",
+    "F3": "Exit",
+    "F5": "Save",
+    "F12": "Cancel"
+   }
+  },
+  {
+   "program": "COTRN02C",
+   "transid": "CT02",
+   "url": "/transactions/add",
+   "access": "signon",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "writes": [
+    "WRITE"
+   ],
+   "mapset": "COTRN02",
+   "map": "COTRN2A",
+   "keys_advertised": {
+    "ENTER": "Continue",
+    "F3": "Back",
+    "F4": "Clear",
+    "F5": "Copy Last Tran."
+   }
+  },
+  {
+   "program": "COACTUPC",
+   "transid": "CAUP",
+   "url": "/accounts/update",
+   "access": "open",
+   "keys_handled": [
+    "ENTER",
+    "F3",
+    "F5",
+    "F12"
+   ],
+   "writes": [
+    "REWRITE"
+   ],
+   "mapset": "COACTUP",
+   "map": "CACTUPA",
+   "keys_advertised": {
+    "ENTER": "Process",
+    "F3": "Exit",
+    "F5": "Save",
+    "F12": "Cancel"
+   }
+  }
+ ]
+}

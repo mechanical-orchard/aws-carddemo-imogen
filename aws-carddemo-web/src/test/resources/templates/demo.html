@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Demonstration', ~{::main})}">
+<body>
+<main>
+  <h1>Update Credit Card Details</h1>
+  <p><span th:replace="~{fields :: inputField(${form.account}, 'Account Number    :')}"></span></p>
+  <p><span th:replace="~{fields :: inputField(${form.cardNumber}, 'Card Number       :')}"></span></p>
+  <p><span th:replace="~{fields :: inputField(${form.name}, 'Name on card      :')}"></span></p>
+  <table>
+    <thead><tr><th>Card Active Y/N   : </th><th>Expiry Date       : </th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span th:replace="~{fields :: compactField(${form.active}, 'Card active, Y or N')}"></span></td>
+        <td>
+          <span th:replace="~{fields :: compactField(${form.expiryMonth}, 'Expiry month')}"></span> /
+          <span th:replace="~{fields :: compactField(${form.expiryYear}, 'Expiry year')}"></span>
+          <span th:replace="~{fields :: outputField(${form.expiryDay})}"></span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p><span th:replace="~{fields :: outputField(${form.info})}"></span></p>
+  <p>
+    <span th:replace="~{fields :: outputField(${form.keys})}"></span>
+    <span th:replace="~{fields :: outputField(${form.confirmKeys})}"></span>
+  </p>
+</main>
+</body>
+</html>

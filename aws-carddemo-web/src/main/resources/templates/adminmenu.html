@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- The menu for administrators. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Admin menu', ~{::main})}">
+<body>
+<main>
+  <h1>Admin Menu</h1>
+  <th:block th:replace="~{fields :: menuOptions(${form})}"></th:block>
+</main>
+</body>
+</html>

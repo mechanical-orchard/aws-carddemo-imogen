@@ -1,0 +1,570 @@
+/* CardDemo screens: one stylesheet for every page. Colors meet WCAG AA on their backgrounds. */
+
+:root {
+  --page: #f3f4f6;
+  --panel: #ffffff;
+  --text: #1b1f24;
+  --caption: #414b57;
+  --line: #5c6773;
+  --rule: #d3d8de;
+  --accent: #0b4f8a;
+  --accent-tint: #e9f1f8;
+  --error: #a4161a;
+  --error-tint: #fdecec;
+  --success: #0b6630;
+  --success-tint: #e6f4ea;
+  --label: 9rem;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/*
+  The page is one column: header, the screen's own content, the message line, a key legend the
+  screen shows as a field, the keys. The content's elements are laid out as children of the
+  column, so that the message line stands above the legend on every screen, as on the maps.
+*/
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+}
+
+main {
+  display: contents;
+}
+
+/* Header: transaction and program, the two titles, date and time. */
+
+.screen-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.screen-header p {
+  margin: 0;
+}
+
+.header-ids,
+.header-clock {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 0.5rem;
+  align-content: start;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.header-titles {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  align-items: center;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 600;
+  text-align: center;
+}
+
+.caption {
+  color: var(--caption);
+}
+
+/* The screen's content: a title, then lines. A line keeps its fields side by side and wraps. */
+
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h2 {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.125rem;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: baseline;
+  margin: 0 0 0.625rem;
+}
+
+.field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field label {
+  color: var(--caption);
+}
+
+.field input {
+  min-width: 2.5rem;
+  max-width: 100%;
+  padding: 0.3125rem 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  font: 1rem/1.4 var(--mono);
+}
+
+.field input[size="1"] {
+  text-align: center;
+}
+
+.field input:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field input:read-only {
+  background: var(--page);
+  border-color: var(--rule);
+}
+
+/* A protected field that shows nothing: hidden content, or a list line with no record. */
+
+.field input[type="password"]:read-only,
+td .field input[value=""]:read-only {
+  background: transparent;
+  border-color: transparent;
+}
+
+.field.in-error input {
+  border: 2px solid var(--error);
+  background: var(--error-tint);
+}
+
+.field.in-error label,
+.output.in-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.output {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.for-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+  A form: the label that starts a line has one width, so the fields stand in a column.
+  With "columns" the lines stand two abreast where the page is wide enough; a "wide" line
+  takes the whole width, a "second" line the right-hand column, a "continued" line starts
+  where the fields start, under the field of the line above, and an "aside" stands at the
+  right-hand end of its line, under the aside of the line above.
+*/
+
+.form {
+  margin-bottom: 0.375rem;
+}
+
+.form p > .field:first-child > label:not(.for-reader),
+.form p > .field:first-child > .caption:first-child,
+.form p > .caption:first-child {
+  min-width: var(--label);
+}
+
+/* A line that is a choice: the field to mark stands before its text, as on the map. */
+
+.choice .field {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* A line the map draws across the screen with a row of characters: drawn here as a rule. */
+
+.divider {
+  display: block;
+  height: 0;
+  margin: 0.375rem 0 1rem;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+}
+
+/* What the program tells about the state of the screen, in a field of its own. */
+
+.notice {
+  justify-content: center;
+  margin: 0.375rem 0 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.notice .output {
+  white-space: normal;
+}
+
+.notice input,
+.legend input {
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+/* A save the program confirms in such a field leaves the message line empty, marked a success. */
+
+.screen:has(.message[data-message-kind="success"]:empty) .notice {
+  color: var(--success);
+}
+
+/* A line of text that goes on under the text of the line above (the second line of an address). */
+
+.continued:not(:has(input)) {
+  padding-left: calc(var(--label) + 0.5rem);
+}
+
+/* The two menus: one option to a line; a line that holds no option takes no room. */
+
+.menu-options,
+.menu-options .output {
+  display: block;
+}
+
+.menu-options {
+  line-height: 1.75;
+}
+
+/* Lists. The line of dashes under the headings of a map is drawn as the rule of the heading. */
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  padding-bottom: 0.375rem;
+  border-bottom: 2px solid var(--line);
+  color: var(--caption);
+  font-weight: 600;
+}
+
+th:first-child {
+  width: 5rem;
+}
+
+thead tr[aria-hidden="true"] {
+  display: none;
+}
+
+/* Message line: only an error looks like an error. It stays in sight while the page scrolls. */
+
+.message {
+  position: sticky;
+  bottom: 0.5rem;
+  order: 1;
+  display: block;
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent);
+  border-left-width: 0.375rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 0.25rem var(--panel);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.message:empty {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.message[data-message-kind="error"] {
+  background: var(--error-tint);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.message[data-message-kind="success"] {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.message[data-message-kind="error"]::before {
+  content: "\26A0\00A0";
+}
+
+/* Key legend and key buttons. */
+
+.legend {
+  display: block;
+  order: 2;
+  margin: 0.75rem 0 0;
+  color: var(--caption);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.legend .output {
+  white-space: normal;
+}
+
+.legend input {
+  font-size: inherit;
+}
+
+.screen-keys {
+  order: 3;
+  margin-top: 0.75rem;
+}
+
+.keys {
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.other-keys {
+  margin-top: 0.75rem;
+  color: var(--caption);
+  font-size: 0.875rem;
+}
+
+.other-keys summary {
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  background: var(--panel);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-tint);
+}
+
+button[data-key="ENTER"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button[data-key="ENTER"]:hover {
+  background: #083b68;
+}
+
+.other-keys button {
+  color: var(--caption);
+  border-color: var(--line);
+  font-weight: 400;
+}
+
+/* The sign-on screen: region names left and right as on the map, the rest in the middle. */
+
+.region {
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.welcome {
+  justify-content: center;
+  text-align: center;
+}
+
+.banner {
+  align-self: center;
+  max-width: 100%;
+  margin: 0.25rem 0 1rem;
+  overflow: hidden;
+  font: min(1rem, 3.4vw)/1.25 var(--mono);
+}
+
+.sign-on {
+  --label: 6rem;
+  align-self: center;
+  max-width: 100%;
+}
+
+/* Pages that are not mapped screens: plain text and the error page. */
+
+.plain-text {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+/* Data sent to the terminal as it is: every blank is kept, and a long line still wraps. */
+
+pre.plain-text {
+  margin: 0 0 0.625rem;
+  white-space: pre-wrap;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Two lines of a form abreast. */
+
+@media (min-width: 48rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .columns > .wide {
+    grid-column: 1 / -1;
+  }
+
+  .columns > .second {
+    grid-column: 2;
+  }
+
+  .continued {
+    padding-left: calc(var(--label) + 0.5rem);
+  }
+
+  .aside {
+    min-width: 11rem;
+    margin-left: auto;
+  }
+
+  .aside label,
+  .aside .caption {
+    min-width: 4rem;
+  }
+}
+
+/* A narrow page: every line of a list becomes a block, each value under the name of its column. */
+
+@media (max-width: 40rem) {
+  body {
+    padding: 0;
+  }
+
+  .screen {
+    padding: 0.75rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .header-titles {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  :root {
+    --label: 8rem;
+  }
+
+  table,
+  tbody,
+  td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  td {
+    grid-column: 2;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  td:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+
+  td[data-label] {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label);
+    color: var(--caption);
+  }
+
+  td[data-label]:has(> .output:empty)::before {
+    content: none;
+  }
+}

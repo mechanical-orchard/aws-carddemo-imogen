@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: aws-carddemo-web
+
+server:
+  tomcat:
+    # A redirect names its target without scheme and host, whatever address the browser used.
+    use-relative-redirects: true
+  servlet:
+    session:
+      # The session travels in a cookie only: no session id is ever written into a URL.
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+
+# Settings of the application, with their defaults. They are given on the command line or in the
+# environment; none is set in this file, so that whoever starts the application decides.
+#
+#   carddemo.data.dir             directory holding the record files usrsec.sqlite, acctdat.sqlite,
+#                                 carddat.sqlite, ccxref.sqlite, custdat.sqlite and transact.sqlite
+#                                 (default: target/data)
+#   carddemo.sample-data.load     true replaces the record files by AWS's sample data at start-up
+#                                 (default: false, the record files are left as they are)
+#   carddemo.clock.fixed-instant  an ISO-8601 instant that pins the date and time the screens show
+#                                 (default: the system clock)
+#   carddemo.jobs.queue-file      the file the Transaction Reports screen appends the job lines it
+#                                 submits to (default: JOBS.queue in the data directory)
+#   carddemo.system.applid        the two system names the sign-on screen shows as AppID and SysID
+#   carddemo.system.sysid         (defaults: CARDDEMO and CICS)
+#   carddemo.numeric.invalid-digit  what a character that is not a digit does where a screen compares a
+#                                 typed number with zero before it checks it for digits. The
+#                                 original's source does not decide this; the options it is
+#                                 compiled with do.
+#                                 program-check: one of the characters . $ , + * in such a number
+#                                 ends the request abnormally
+#                                 (default: the number counts as not zero and the screen goes on
+#                                 to its check for digits)

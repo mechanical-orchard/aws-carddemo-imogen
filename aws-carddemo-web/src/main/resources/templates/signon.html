@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- The sign-on screen. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Sign on', ~{::main})}">
+<body>
+<main>
+  <p class="region">
+    <span class="field"><span class="caption">AppID:</span>
+      <span th:replace="~{fields :: outputField(${form.applicationName})}"></span></span>
+    <span class="field"><span class="caption">SysID:</span>
+      <span th:replace="~{fields :: outputField(${form.systemName})}"></span></span>
+  </p>
+  <p class="welcome">This is a Credit Card Demo Application for Mainframe Modernization</p>
+  <pre class="banner" role="img" aria-label="A one dollar note drawn in characters">
++========================================+
+|%%%%%%%  NATIONAL RESERVE NOTE  %%%%%%%%|
+|%(1)  THE UNITED STATES OF KICSLAND (1)%|
+|%$$              ___       ********  $$%|
+|%$    {x}       (o o)                 $%|
+|%$     ******  (  V  )      O N E     $%|
+|%(1)          ---m-m---             (1)%|
+|%%~~~~~~~~~~~ ONE DOLLAR ~~~~~~~~~~~~~%%|
++========================================+</pre>
+  <p class="welcome">Type your User ID and Password, then press ENTER:</p>
+  <div class="form sign-on">
+    <p>
+      <span th:replace="~{fields :: inputField(${form.userId}, 'User ID     :')}"></span>
+      <span class="caption">(8 Char)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.password}, 'Password    :')}"></span>
+      <span class="caption">(8 Char)</span>
+    </p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+mo:
+  batch:
+    runtime:
+      mo-archive-location: file:///tmp/archive

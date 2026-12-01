@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  The one page layout. A screen's template replaces itself with the "screen" fragment:
+
+    <html lang="en" xmlns:th="http://www.thymeleaf.org"
+          th:replace="~{layout :: screen(${page}, 'Sign on', ~{::main})}">
+      <body><main> ... the fields of the screen ... </main></body>
+    </html>
+
+  The layout supplies the form, the six header fields, the message line, the key legend and a
+  button for every key. A page that is not a screen with fields uses the "plain" fragment:
+  text.html for plain text, terminal-data.html for data shown as it is, with its blanks kept.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="screen(page, title, content)">
+<head th:fragment="pagehead(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' - CardDemo'">CardDemo</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}" href="/favicon.svg">
+  <link rel="stylesheet" th:href="@{/css/carddemo.css}" href="/css/carddemo.css">
+  <script th:src="@{/js/keys.js}" src="/js/keys.js" defer></script>
+</head>
+<body>
+<form class="screen" method="post" th:action="@{${page.url}}" action="#" autocomplete="off" novalidate data-screen>
+  <input type="hidden" name="state" th:value="${page.state}">
+  <header class="screen-header">
+    <p class="header-ids">
+      <span class="caption" th:text="${page.captions[0]}">Tran:</span>
+      <span class="output" data-field="TRNNAME" th:text="${page.transaction}">CC00</span>
+      <span class="caption" th:text="${page.captions[2]}">Prog:</span>
+      <span class="output" data-field="PGMNAME" th:text="${page.program}">COSGN00C</span>
+    </p>
+    <p class="header-titles">
+      <span class="output" data-field="TITLE01" th:text="${page.titleLine1}">AWS Mainframe Modernization</span>
+      <span class="output" data-field="TITLE02" th:text="${page.titleLine2}">CardDemo</span>
+    </p>
+    <p class="header-clock">
+      <span class="caption" th:text="${page.captions[1]}">Date:</span>
+      <span class="output" data-field="CURDATE" th:text="${page.date}">mm/dd/yy</span>
+      <span class="caption" th:text="${page.captions[3]}">Time:</span>
+      <span class="output" data-field="CURTIME" th:text="${page.time}">hh:mm:ss</span>
+    </p>
+  </header>
+  <main th:replace="${content}"></main>
+  <p class="message" data-field="ERRMSG" role="status"
+     th:attr="data-message-kind=${page.message?.kind?.attribute()}" th:text="${page.message?.text}"></p>
+  <footer class="screen-keys">
+    <p class="legend" th:if="${!page.legend.isEmpty()}" th:text="${page.legend}">ENTER=Continue  F3=Exit</p>
+    <p class="keys">
+      <button th:each="k : ${page.keys}" type="submit" name="key" th:value="${k.key}" th:attr="data-key=${k.key}"
+              th:text="${k.label.isEmpty()} ? ${k.key} : ${k.key} + ' ' + ${k.label}">ENTER</button>
+    </p>
+    <details class="other-keys">
+      <summary>Other keys</summary>
+      <p class="keys">
+        <button th:each="k : ${page.otherKeys}" type="submit" name="key" th:value="${k}" th:attr="data-key=${k}"
+                th:text="${k}">F1</button>
+      </p>
+    </details>
+  </footer>
+</form>
+</body>
+</html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="plain(title, content)">
+<head th:replace="~{layout :: pagehead(${title})}"></head>
+<body>
+<div class="screen">
+  <header class="screen-header">
+    <p class="header-titles"><span>AWS Mainframe Modernization</span> <span>CardDemo</span></p>
+  </header>
+  <main th:replace="${content}"></main>
+</div>
+</body>
+</html>

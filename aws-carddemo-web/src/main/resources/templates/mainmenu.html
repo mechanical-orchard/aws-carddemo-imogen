@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- The main menu. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Main menu', ~{::main})}">
+<body>
+<main>
+  <h1>Main Menu</h1>
+  <th:block th:replace="~{fields :: menuOptions(${form})}"></th:block>
+</main>
+</body>
+</html>

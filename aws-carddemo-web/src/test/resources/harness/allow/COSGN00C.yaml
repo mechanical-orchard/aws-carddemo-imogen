@@ -1,0 +1,3 @@
+- {test: afterAPasswordOfSpacesEnterWithNothingTouchedStaysOnTheSignOnScreen, step: 2, screen: COSGN00C,
+   field: ERRMSG, aspect: value, legacy: "Wrong Password. Try again ...", replica: "Please enter Password ...",
+   reason: "After a password of spaces, Enter with nothing touched. By the source the spaces are sent to the screen as data and come back with the next Enter (PASSWDI and PASSWDO share storage and the field is FSET), so the program asks for the password again without reading the user file, and the Java does this. COSGN00.CPY 73-85 and 141-146; COSGN00.bms 175-180; PROCESS-ENTER-KEY, COSGN00C.cbl 123-140."}

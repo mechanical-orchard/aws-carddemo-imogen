@@ -1,0 +1,86 @@
+- {test: aNegativeZeroComesBackAsAPositiveZero, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: everyAmountInTheOneFormIsAddedToTheCentWithItsSign, step: 22, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anyDigitsAreATypeACategoryAndAMerchant, step: 5, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyConfirmationAndNAskForTheConfirmation, step: 8, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anyOtherConfirmationIsRefused, step: 10, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: theFiveTextsAreShownAndStoredExactlyAsTyped, step: 6, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: theHeaderShowsTheMomentAndTheRecordTheDatesTyped, step: 4, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aDateOfTheYearZeroIsLetThroughWhateverItsMonthAndDay, step: 17, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aDayBeforeTheFifteenthOfOctober1582IsAccepted, step: 6, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: everyDayOfTheCalendarIsAcceptedAndStoredAsTyped, step: 7, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyAmountIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyCategoryCodeIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyDescriptionIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyMerchantCityIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyMerchantIdIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyMerchantNameIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyMerchantZipIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyOriginationDateIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyProcessingDateIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptySourceIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anEmptyTypeCodeIsRefused, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anotherUserGetsTheSameFormAndAddsTheSameRecord, step: 3, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: theAccountOfTheTransactionIsTheOneOnThePageSentWithTheY, step: 5, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aCardOfAnAccountWithTwoCardsIsReadByItsOwnNumber, step: 3, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aLastCharacterThatIsNoDigitInTheHighestIdIsReadAsItsDigit, step: 5, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: afterTheHighestIdThereIsTheIdOfZerosAndThenNoFreeId, step: 6, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: f5ShowsARecordAsFarAsTheFieldsOfTheFormHoldIt, step: 4, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: onAnEmptyTransactionFileF5CopiesNothingAndTheFirstIdIsOne, step: 5, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: onlyTheCrossReferenceIsAskedAboutAnAccountOrACard, step: 6, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aCardNumberOfSixteenDigitsBringsItsAccount, step: 7, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aCardTypedBesideAnAccountNumberIsReplacedByTheCardOfTheAccount, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: aYTypedWithEverythingElseAddsAtOnce, step: 4, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: anyOtherKeyIsAnInvalidKeyAndKeepsThePage, step: 22, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: enterAsksForTheConfirmationAndYAddsTheTransaction, step: 4, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: f4BlanksTheFormAndJudgesNothing, step: 12, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: f5ShowsACopyThatPassesEveryTestAndWithYAddsItUnseen, step: 8, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: eachAnswerShowsItsOwnMessageAndAnAddLeavesABlankForm, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: headerAndProtectionAreTheSameOnEveryAnswer, step: 9, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: theIdIsWorkedOutAtTheEnterThatAdds, step: 4, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: theOtherScreensReadTheRecordThatWasAdded, step: 12, dataset: TRANSACT, range: "142-142",
+   reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}
+- {test: onAnEmptyTransactionFileF5CopiesNothingAndTheFirstIdIsOne, step: 5, dataset: TRANSACT, range: "330-349",
+   reason: "On an empty transaction file no last record is read, and INITIALIZE leaves FILLER alone, so the unused last 20 bytes of the first transaction (FILLER, no VALUE) are whatever storage held in the original, and the second add keeps them; the Java writes spaces. CVTRA05Y.cpy 18; COTRN02C.cbl 450."}
+- {test: onAnEmptyTransactionFileF5CopiesNothingAndTheFirstIdIsOne, step: 3, screen: COTRN02C, field: TRNAMT, aspect: value,
+   legacy: "+00000000.00", replica: "", reason: "F5 on an empty transaction file: the backward read finds no record and sets only TRAN-ID, so the original formats and shows an amount nothing was read into; the Java has nothing to copy and leaves the field blank. COTRN02C.cbl 688-689; COPY-LAST-TRAN-DATA, COTRN02C.cbl 481 and 485."}
+- {test: theOtherScreensReadTheRecordThatWasAdded, step: "*", dataset: ACCTDAT, range: "23-23",
+   reason: "The bill payment at the end of this test rewrites the account. The last byte of the signed balance ACCT-CURR-BAL (CVACT01Y.cpy 7) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by PROCESS-ENTER-KEY, COBIL00C.cbl 234-235, and UPDATE-ACCTDAT-FILE, COBIL00C.cbl 379-386."}

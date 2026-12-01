@@ -1,0 +1,25 @@
+# COBIL00C pays the balance of one account in full: it adds one record to TRANSACT
+# (WRITE-TRANSACT-FILE) and rewrites the account in ACCTDAT with the amount taken off its balance
+# (UPDATE-ACCTDAT-FILE). Enter with an account number shows the balance and asks for confirmation;
+# Enter with Y beside the number pays. In AWS's sample file account 00000000001 owes 194.00 and
+# account 00000000002 owes 158.00; the highest transaction id is 0000000996722787.
+record_file: ACCTDAT
+record_a: "00000000001"
+record_b: "00000000002"
+# No key_fields: ACTIDIN is the first input of the form and stays open for typing after the balance
+# was shown. The payment reads and rewrites the account whose number is in it when Enter is pressed
+# with Y (PROCESS-ENTER-KEY moves ACTIDINI to the key of the read), so a payment sent with another
+# number is an ordinary use of the screen: the original carries it out for that account, and there
+# is no fetched key for it to be refused against.
+load_a:
+  - {ACTIDIN: "00000000001", key: ENTER}
+load_b:
+  - {ACTIDIN: "00000000002", key: ENTER}
+save:
+  - {CONFIRM: "Y", key: ENTER}
+# The whole message is 'Payment successful.  Your Transaction ID is 0000000996722788.'
+success: "Your Transaction ID is 0000000996722788."
+# Enter with no account number looks nothing up.
+error:
+  post: {ACTIDIN: "", key: ENTER}
+  message: "Acct ID can NOT be empty..."

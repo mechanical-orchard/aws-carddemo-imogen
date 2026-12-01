@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  The field fragments. Each takes a field of the screen's form (${form.cardNumber}) and renders
+  the one element that carries data-field="NAME":
+
+    inputField(field, label)    a labeled input; readonly when the field is protected on this
+                                page, type="password" when its content is hidden: such an input
+                                never holds the content, only a mark when the field holds something;
+                                the input that has the cursor carries autofocus="", every other
+                                input no such attribute, so the word appears once in the page
+    compactField(field, label)  the same input with the label kept for screen readers only, for
+                                fields inside a table row
+    outputField(field)          a display-only element; carries the hidden attribute when the
+                                content is hidden
+    menuOptions(form)           the option lines of a menu and the field its option is typed
+                                into, for the two menus, which have the same fields
+
+  The label is text a person reads ("Account number"), never the field name.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Field fragments</title></head>
+<body>
+
+<span th:fragment="inputField(field, label)" class="field" th:classappend="${field.error} ? 'in-error'">
+  <label th:for="${field.id}" th:text="${label}">Label</label>
+  <input th:replace="~{fields :: control(${field})}">
+</span>
+
+<span th:fragment="compactField(field, label)" class="field" th:classappend="${field.error} ? 'in-error'">
+  <label th:for="${field.id}" class="for-reader" th:text="${label}">Label</label>
+  <input th:replace="~{fields :: control(${field})}">
+</span>
+
+<input th:fragment="control(field)" th:id="${field.id}" th:name="${field.name}" th:attr="data-field=${field.name}"
+       th:type="${field.hidden} ? 'password' : 'text'" th:value="${field.value}"
+       th:maxlength="${field.length}" th:size="${field.length}"
+       th:readonly="${field.protected}" autofocus="" th:autofocus="${field.focus} ? _"
+       th:attrappend="aria-invalid=${field.error} ? 'true'" autocomplete="off" spellcheck="false">
+
+<span th:fragment="outputField(field)" class="output" th:classappend="${field.error} ? 'in-error'"
+      th:attr="data-field=${field.name}" th:hidden="${field.hidden}" th:text="${field.value}"></span>
+
+<th:block th:fragment="menuOptions(form)">
+  <p class="menu-options">
+    <th:block th:each="line : ${form.optionLines}">
+      <span th:replace="~{fields :: outputField(${line})}"></span>
+    </th:block>
+  </p>
+  <p><span th:replace="~{fields :: inputField(${form.option}, 'Please select an option :')}"></span></p>
+</th:block>
+
+</body>
+</html>

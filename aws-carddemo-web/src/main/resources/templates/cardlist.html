@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- The credit card list. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Credit card list', ~{::main})}">
+<body>
+<main>
+  <h1>List Credit Cards</h1>
+  <div class="list-head">
+    <div class="form">
+      <p><span th:replace="~{fields :: inputField(${form.accountFilter}, 'Account Number    :')}"></span></p>
+      <p><span th:replace="~{fields :: inputField(${form.cardFilter}, 'Credit Card Number:')}"></span></p>
+    </div>
+    <p>
+      <span class="caption">Page </span>
+      <span th:replace="~{fields :: outputField(${form.pageNumber})}"></span>
+    </p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Select</th>
+        <th scope="col">Account Number</th>
+        <th scope="col">Card Number</th>
+        <th scope="col">Active</th>
+      </tr>
+      <tr aria-hidden="true">
+        <td>------</td>
+        <td>---------------</td>
+        <td>---------------</td>
+        <td>--------</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="row, at : ${form.rows}">
+        <td>
+          <span th:replace="~{fields :: compactField(${row.select}, ${'Select row ' + at.count})}"></span>
+          <th:block th:if="${row.mark != null}">
+            <span th:replace="~{fields :: outputField(${row.mark})}"></span>
+          </th:block>
+        </td>
+        <td data-label="Account Number"><span th:replace="~{fields :: outputField(${row.accountNumber})}"></span></td>
+        <td data-label="Card Number"><span th:replace="~{fields :: outputField(${row.cardNumber})}"></span></td>
+        <td data-label="Active"><span th:replace="~{fields :: outputField(${row.status})}"></span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="notice"><span th:replace="~{fields :: outputField(${form.information})}"></span></p>
+</main>
+</body>
+</html>

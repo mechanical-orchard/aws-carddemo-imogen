@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- The transaction list. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'List transactions', ~{::main})}">
+<body>
+<main>
+  <h1>List Transactions</h1>
+  <div class="list-head">
+    <p><span th:replace="~{fields :: inputField(${form.searchId}, 'Search Tran ID:')}"></span></p>
+    <p>
+      <span class="caption">Page:</span>
+      <span th:replace="~{fields :: outputField(${form.pageNumber})}"></span>
+    </p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Sel</th>
+        <th scope="col">Transaction ID</th>
+        <th scope="col">Date</th>
+        <th scope="col">Description</th>
+        <th scope="col">Amount</th>
+      </tr>
+      <tr aria-hidden="true">
+        <td>---</td>
+        <td>----------------</td>
+        <td>--------</td>
+        <td>--------------------------</td>
+        <td>------------</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="row, at : ${form.rows}">
+        <td><span th:replace="~{fields :: compactField(${row.select}, ${'Select row ' + at.count})}"></span></td>
+        <td data-label="Transaction ID"><span th:replace="~{fields :: outputField(${row.id})}"></span></td>
+        <td data-label="Date"><span th:replace="~{fields :: outputField(${row.date})}"></span></td>
+        <td data-label="Description"><span th:replace="~{fields :: outputField(${row.description})}"></span></td>
+        <td data-label="Amount"><span th:replace="~{fields :: outputField(${row.amount})}"></span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Type 'S' to View Transaction details from the list</p>
+</main>
+</body>
+</html>

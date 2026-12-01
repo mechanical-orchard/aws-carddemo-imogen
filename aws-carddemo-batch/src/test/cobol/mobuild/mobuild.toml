@@ -1,0 +1,62 @@
+manifest-version = 1
+
+[project]
+out-dir = "build"
+bin-subdir = false
+
+[toolchains.cobol]
+adapter = "mocobc"
+codepage = "37"
+coverage = true
+
+[defaults.cobol]
+copypaths = [
+    "cpy",
+    "../../../../../../mainframe-src/app/cpy",
+]
+
+[modules.cbact01c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBACT01C"]
+
+[modules.cbact02c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBACT02C"]
+
+[modules.cbact03c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBACT03C"]
+
+[modules.cbact04c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBACT04C"]
+
+[modules.cbcus01c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBCUS01C"]
+
+[modules.cbtrn02c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBTRN02C"]
+
+[modules.cbtrn03c]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBTRN03C"]
+
+[modules.cbimport]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBIMPORT"]
+
+[modules.cbexport]
+src = "cbl"
+toolchain = "cobol"
+programs = ["CBEXPORT"]
+

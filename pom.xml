@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.mechanicalorchard.demo</groupId>
+	<artifactId>aws-carddemo-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<name>aws-carddemo-parent</name>
+	<description>Modernized implementation of AWS CardDemo (multi-module).</description>
+
+	<modules>
+		<module>aws-carddemo-batch</module>
+		<module>aws-carddemo-web</module>
+	</modules>
+
+	<properties>
+		<java.version>21</java.version>
+		<!-- The compatible set of runtime and Working Storage library versions. -->
+		<mo.platform-bom.version>2026-11-17.1</mo.platform-bom.version>
+		<mo.verify.version>11.1.0</mo.verify.version>
+		<!-- workingstorage-maven-plugin only: the BOM manages libraries, not plugins. -->
+		<mo.workingstorage.version>3.0.1</mo.workingstorage.version>
+		<mo.data-representations.version>6.6.4</mo.data-representations.version>
+		<mo.data-representations-vsam.version>8.3.0</mo.data-representations-vsam.version>
+		<!-- Read by aws-carddemo-web. -->
+		<screen-test.version>0.1.22</screen-test.version>
+		<playwright.version>1.63.0</playwright.version>
+		<!-- The SQLite driver, newer than the 3.49.1.0 that spring-boot-starter-parent
+		     manages: the library that keeps the keyed record files in SQLite was tested
+		     with this version. -->
+		<sqlite-jdbc.version>3.53.1.0</sqlite-jdbc.version>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>mo-maven-cache</id>
+			<name>Mechanical Orchard libraries (local repository)</name>
+			<url>file:///opt/mo-maven-cache</url>
+			<releases><enabled>true</enabled><checksumPolicy>ignore</checksumPolicy></releases>
+			<snapshots><enabled>false</enabled></snapshots>
+		</repository>
+	</repositories>
+
+	<pluginRepositories>
+		<pluginRepository>
+			<id>mo-maven-cache</id>
+			<name>Mechanical Orchard libraries (local repository)</name>
+			<url>file:///opt/mo-maven-cache</url>
+			<releases><enabled>true</enabled><checksumPolicy>ignore</checksumPolicy></releases>
+			<snapshots><enabled>false</enabled></snapshots>
+		</pluginRepository>
+	</pluginRepositories>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- The compatible set of runtime library versions. It also manages runtime-core-test,
+			     which the test library brings transitively. -->
+			<dependency>
+				<groupId>com.mechanicalorchard.imogen</groupId>
+				<artifactId>platform-bom</artifactId>
+				<version>${mo.platform-bom.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!--
+			    data-representations stores the keyed record files in SQLite. It is a direct
+			    dependency of aws-carddemo-web (the record file repositories and the sample data
+			    loader). The version is pinned here. aws-carddemo-batch does not declare the
+			    dependency: runtime-plugin-vsam brings it at compile scope, and this pin still
+			    decides which version wins.
+			-->
+			<dependency>
+				<groupId>com.mechanicalorchard.data</groupId>
+				<artifactId>data-representations</artifactId>
+				<version>${mo.data-representations.version}</version>
+			</dependency>
+			<!-- The keyed record file library the batch runtime uses; one version for every module. -->
+			<dependency>
+				<groupId>com.mechanicalorchard.imogen</groupId>
+				<artifactId>data-representations-vsam</artifactId>
+				<version>${mo.data-representations-vsam.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>com.mechanicalorchard.imogen</groupId>
+					<artifactId>workingstorage-maven-plugin</artifactId>
+					<!-- The same version as the Working Storage library: the two are released
+					     together. The plugin is bound to no build phase, so it runs only
+					     when one of its goals is named on the command line. -->
+					<version>${mo.workingstorage.version}</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+		<plugins>
+			<plugin>
+				<groupId>com.mechanicalorchard.imogen</groupId>
+				<artifactId>workingstorage-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- The form that adds a transaction. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Add transaction', ~{::main})}">
+<body>
+<main>
+  <h1>Add Transaction</h1>
+  <div class="form columns">
+    <p>
+      <span th:replace="~{fields :: inputField(${form.accountNumber}, 'Enter Acct #:')}"></span>
+      <span class="caption">(or)</span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.cardNumber}, 'Card #:')}"></span></p>
+    <p class="divider wide">----------------------------------------------------------------------</p>
+    <p><span th:replace="~{fields :: inputField(${form.typeCode}, 'Type CD:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.categoryCode}, 'Category CD:')}"></span></p>
+    <p class="wide"><span th:replace="~{fields :: inputField(${form.source}, 'Source:')}"></span></p>
+    <p class="wide"><span th:replace="~{fields :: inputField(${form.description}, 'Description:')}"></span></p>
+    <p class="wide">
+      <span th:replace="~{fields :: inputField(${form.amount}, 'Amount:')}"></span>
+      <span class="caption">(-99999999.99)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.originationDate}, 'Orig Date:')}"></span>
+      <span class="caption">(YYYY-MM-DD)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.processingDate}, 'Proc Date:')}"></span>
+      <span class="caption">(YYYY-MM-DD)</span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.merchantId}, 'Merchant ID:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.merchantName}, 'Merchant Name:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.merchantCity}, 'Merchant City:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.merchantZip}, 'Merchant Zip:')}"></span></p>
+  </div>
+  <p>
+    <span th:replace="~{fields :: inputField(${form.confirmation}, 'You are about to add this transaction. Please confirm :')}"></span>
+    <span class="caption">(Y/N)</span>
+  </p>
+</main>
+</body>
+</html>

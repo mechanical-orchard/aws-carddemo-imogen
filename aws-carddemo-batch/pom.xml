@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.mechanicalorchard.demo</groupId>
+		<artifactId>aws-carddemo-parent</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
+
+	<artifactId>aws-carddemo-batch</artifactId>
+	<packaging>jar</packaging>
+	<name>aws-carddemo-batch</name>
+	<description>Modernized batch implementation of AWS CardDemo.</description>
+
+	<properties>
+		<!-- Align JUnit to the Spring Boot 4.1.0 managed version (6.0.3) for THIS module only.
+		     Spring Boot 4 / spring-test 7's SpringExtension is
+		     compiled against JUnit 6's ExtensionContext.Store API, so a @SpringBootTest (the required
+		     <Job>JobIntegrationTest) fails at startup with NoSuchMethodError on JUnit 5.13.4. The
+		     override is scoped to the batch module so the web module is untouched. -->
+		<junit-jupiter.version>6.0.3</junit-jupiter.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter</artifactId>
+		</dependency>
+		<!-- The JDBC job repository. On Spring Boot 4 it is autoconfigured from its own artifact, which
+		     this starter carries; plain spring-boot-starter-batch falls back to the resourceless
+		     repository and ignores the spring.datasource and spring.batch.jdbc settings in
+		     application.yaml. The runtime's two-phase file and VSAM openers, the generation default,
+		     need it: their recovery log fails with TransactionSuspensionNotSupportedException on the
+		     resourceless repository. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-batch-jdbc</artifactId>
+		</dependency>
+
+		<!-- The runtime this module's programs are written against. One plugin per data family the
+		     jobs actually use. -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-batch</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-plugin-flat-file</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-plugin-vsam</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>workingstorage</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.batch</groupId>
+			<artifactId>spring-batch-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- The runtime's test support. ProgramTestRunner arrives transitively through the test
+		     library; the file and VSAM test openers do not, so they are declared here. -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-plugin-flat-file-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>runtime-plugin-vsam-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- The test library for the equivalence tests. One ExecutionPlan drives both the original
+		     COBOL program, compiled for the tests, and the Java Program. -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-api</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-runtime-integration</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-java-executor</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-mocobc-executor</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Reads the description of each compiled COBOL program (binary path, codepage,
+		     channels) that the COBOL build writes, so the tests never hardcode them. -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-mobuild-bundle</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>workingstorage-test-support</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Replays of recorded mainframe runs: the @Backtest annotation and JUnit integration -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-junit-integration</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Reads the description of a recorded mainframe run from the service that stores them -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>verify-sdk-packet-source-imogen-web</artifactId>
+			<version>${mo.verify.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Reads the recorded files from cloud storage -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>storage-gcs</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- DFSORT-compatible file sort (STEP05R-SORT in TRANREPT) -->
+		<dependency>
+			<groupId>com.mechanicalorchard.imogen</groupId>
+			<artifactId>mosort</artifactId>
+			<version>4.0.1</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<finalName>aws-carddemo-batch</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Two plugins that compile the original COBOL for the equivalence tests are wired.
+			     Neither is a compile-time dependency of the application. -->
+
+			<!-- The one in use. Bound to process-test-resources so a plain
+			     `mvn test` compiles the COBOL the VerifyTests compare against. The tree
+			     has two units: the root manifest (nine programs) and cbstm03a, which
+			     links CBSTM03A with CBSTM03B and is built through its target only. -->
+			<plugin>
+				<groupId>com.mechanicalorchard.imogen</groupId>
+				<artifactId>verify-sdk-mobuild-maven-plugin</artifactId>
+				<version>${mo.verify.version}</version>
+				<executions>
+					<execution>
+						<id>mobuild</id>
+						<phase>process-test-resources</phase>
+						<goals>
+							<goal>build</goal>
+						</goals>
+						<configuration>
+							<failOnMissingBinary>true</failOnMissingBinary>
+							<units>
+								<unit>.</unit>
+							</units>
+						</configuration>
+					</execution>
+					<execution>
+						<id>mobuild-cbstm03a</id>
+						<phase>process-test-resources</phase>
+						<goals>
+							<goal>build</goal>
+						</goals>
+						<configuration>
+							<failOnMissingBinary>true</failOnMissingBinary>
+							<units>
+								<unit>cbstm03a</unit>
+							</units>
+							<selectors>
+								<selector>target:cbstm03a</selector>
+							</selectors>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- The alternative. It compiles COBOL sources placed under src/test/resources;
+			     no program in this module uses it. -->
+			<plugin>
+				<groupId>com.mechanicalorchard.imogen</groupId>
+				<artifactId>verify-sdk-cobol-maven-plugin</artifactId>
+				<version>${mo.verify.version}</version>
+				<configuration>
+					<sourceRoot>src/test/resources</sourceRoot>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>compile</goal>
+							<goal>clean</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.13</version>
+				<executions>
+					<execution>
+						<id>jacoco-prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>jacoco-report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

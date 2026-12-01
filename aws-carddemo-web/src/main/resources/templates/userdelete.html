@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- The form that deletes a user. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Delete user', ~{::main})}">
+<body>
+<main>
+  <h1>Delete User</h1>
+  <div class="form">
+    <p><span th:replace="~{fields :: inputField(${form.userId}, 'Enter User ID:')}"></span></p>
+    <p class="divider">**********************************************************************</p>
+    <p>
+      <span class="field"><span class="caption">First Name:</span>
+        <span th:replace="~{fields :: outputField(${form.firstName})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Last Name:</span>
+        <span th:replace="~{fields :: outputField(${form.lastName})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">User Type: </span>
+        <span th:replace="~{fields :: outputField(${form.userType})}"></span></span>
+      <span class="caption">(A=Admin, U=User)</span>
+    </p>
+  </div>
+</main>
+</body>
+</html>

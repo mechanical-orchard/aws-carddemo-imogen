@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: carddemo
+  cloud:
+    aws:
+      s3:
+        enabled: false
+  batch:
+    jdbc:
+      initialize-schema: always
+  datasource:
+    url: ${BATCH_DATASOURCE_URL:jdbc:h2:mem:springbatch;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${BATCH_DATASOURCE_USERNAME:sa}
+    password: ${BATCH_DATASOURCE_PASSWORD:}

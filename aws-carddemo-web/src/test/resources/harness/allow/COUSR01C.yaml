@@ -1,0 +1,1 @@
+- {dataset: USRSEC, range: "57-79", reason: "The program never sets the last 23 bytes of the user record (SEC-USR-FILLER PIC X(23), no VALUE), so the original writes whatever its storage held there; the Java writes spaces. CSUSR01Y.cpy 23; COUSR01C.cbl 153-159; WRITE-USER-SEC-FILE, COUSR01C.cbl 240-248."}

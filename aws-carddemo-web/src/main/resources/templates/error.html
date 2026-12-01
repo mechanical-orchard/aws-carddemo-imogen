@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- The application's error page: an unknown URL, a rejected request or an unexpected failure. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: plain(${reason}, ~{::main})}">
+<body>
+<main>
+  <h1><span th:text="${status}">404</span> <span th:text="${reason}">Page not found</span></h1>
+  <p class="plain-text" th:text="${explanation}">There is no page at this address.</p>
+  <p><a th:href="@{${signOnUrl}}" href="/">Go to the sign-on screen</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- The account view screen. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Account view', ~{::main})}">
+<body>
+<main>
+  <h1>View Account</h1>
+  <div class="form columns">
+    <p><span th:replace="~{fields :: inputField(${form.accountNumber}, 'Account Number :')}"></span></p>
+    <p>
+      <span class="field"><span class="caption">Active Y/N: </span>
+        <span th:replace="~{fields :: outputField(${form.activeStatus})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Opened:</span>
+        <span th:replace="~{fields :: outputField(${form.openDate})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Credit Limit        :</span>
+        <span th:replace="~{fields :: outputField(${form.creditLimit})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Expiry:</span>
+        <span th:replace="~{fields :: outputField(${form.expirationDate})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Cash credit Limit   :</span>
+        <span th:replace="~{fields :: outputField(${form.cashCreditLimit})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Reissue:</span>
+        <span th:replace="~{fields :: outputField(${form.reissueDate})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Current Balance     :</span>
+        <span th:replace="~{fields :: outputField(${form.currentBalance})}"></span></span>
+    </p>
+    <p class="second">
+      <span class="field"><span class="caption">Current Cycle Credit:</span>
+        <span th:replace="~{fields :: outputField(${form.currentCycleCredit})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Account Group:</span>
+        <span th:replace="~{fields :: outputField(${form.groupId})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Current Cycle Debit :</span>
+        <span th:replace="~{fields :: outputField(${form.currentCycleDebit})}"></span></span>
+    </p>
+  </div>
+  <h2>Customer Details</h2>
+  <div class="form columns">
+    <p>
+      <span class="field"><span class="caption">Customer id  :</span>
+        <span th:replace="~{fields :: outputField(${form.customerNumber})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">SSN:</span>
+        <span th:replace="~{fields :: outputField(${form.socialSecurityNumber})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Date of birth:</span>
+        <span th:replace="~{fields :: outputField(${form.dateOfBirth})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">FICO Score:</span>
+        <span th:replace="~{fields :: outputField(${form.ficoScore})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">First Name</span>
+        <span th:replace="~{fields :: outputField(${form.firstName})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Middle Name: </span>
+        <span th:replace="~{fields :: outputField(${form.middleName})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">Last Name : </span>
+        <span th:replace="~{fields :: outputField(${form.lastName})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">Address:</span>
+        <span th:replace="~{fields :: outputField(${form.addressLine1})}"></span></span>
+      <span class="field aside"><span class="caption">State </span>
+        <span th:replace="~{fields :: outputField(${form.state})}"></span></span>
+    </p>
+    <p class="wide continued">
+      <span class="field"><span th:replace="~{fields :: outputField(${form.addressLine2})}"></span></span>
+      <span class="field aside"><span class="caption">Zip</span>
+        <span th:replace="~{fields :: outputField(${form.zip})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">City </span>
+        <span th:replace="~{fields :: outputField(${form.city})}"></span></span>
+      <span class="field aside"><span class="caption">Country</span>
+        <span th:replace="~{fields :: outputField(${form.country})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Phone 1:</span>
+        <span th:replace="~{fields :: outputField(${form.phone1})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Government Issued Id Ref    : </span>
+        <span th:replace="~{fields :: outputField(${form.governmentId})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Phone 2:</span>
+        <span th:replace="~{fields :: outputField(${form.phone2})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">EFT Account Id: </span>
+        <span th:replace="~{fields :: outputField(${form.eftAccountId})}"></span></span>
+    </p>
+    <p class="second">
+      <span class="field"><span class="caption">Primary Card Holder Y/N:</span>
+        <span th:replace="~{fields :: outputField(${form.primaryCardHolder})}"></span></span>
+    </p>
+  </div>
+  <p class="notice"><span th:replace="~{fields :: outputField(${form.infoMessage})}"></span></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- The form that adds a user. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Add user', ~{::main})}">
+<body>
+<main>
+  <h1>Add User</h1>
+  <div class="form columns">
+    <p><span th:replace="~{fields :: inputField(${form.firstName}, 'First Name:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.lastName}, 'Last Name:')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.userId}, 'User ID:')}"></span>
+      <span class="caption">(8 Char)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.password}, 'Password:')}"></span>
+      <span class="caption">(8 Char)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.userType}, 'User Type: ')}"></span>
+      <span class="caption">(A=Admin, U=User)</span>
+    </p>
+  </div>
+</main>
+</body>
+</html>

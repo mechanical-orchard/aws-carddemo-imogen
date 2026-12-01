@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- The card view screen. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Credit card view', ~{::main})}">
+<body>
+<main>
+  <h1>View Credit Card Detail</h1>
+  <div class="form">
+    <p><span th:replace="~{fields :: inputField(${form.accountNumber}, 'Account Number    :')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.cardNumber}, 'Card Number       :')}"></span></p>
+    <p>
+      <span class="field"><span class="caption">Name on card      :</span>
+        <span th:replace="~{fields :: outputField(${form.embossedName})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Card Active Y/N   : </span>
+        <span th:replace="~{fields :: outputField(${form.activeStatus})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Expiry Date       : </span>
+        <span th:replace="~{fields :: outputField(${form.expiryMonth})}"></span>
+        <span class="caption">/</span>
+        <span th:replace="~{fields :: outputField(${form.expiryYear})}"></span></span>
+    </p>
+  </div>
+  <p class="notice"><span th:replace="~{fields :: outputField(${form.infoMessage})}"></span></p>
+  <p class="legend"><span th:replace="~{fields :: outputField(${form.keyLine})}"></span></p>
+</main>
+</body>
+</html>

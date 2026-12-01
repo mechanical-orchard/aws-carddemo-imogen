@@ -1,0 +1,1947 @@
+{
+  "CallTrees": [
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBACT01C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBACT01C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBACT01C.cbl:0:0",
+      "OnDiskPath": "cbl/CBACT01C.cbl",
+      "ContentHash": "sha256:f8eb6e3a561ff96a1889a8f777a8998850a11dddae221da2c5018067d7b95551",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 408,
+        "NumLinesWithComment": 505,
+        "NumLinesNoCopybook": 358,
+        "NumLinesNoCopybookWithComment": 431,
+        "CyclomaticComplexity": 49,
+        "ComplexityContribution": 424
+      },
+      "CobolBindings": {
+        "ProgramID": "CBACT01C",
+        "DDAssignments": [
+          {
+            "Variable": "ACCTFILE-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "ACCTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-ACCTFILE-REC",
+                "Range": "file://cbl/CBACT01C.cbl:53:0-55:0"
+              },
+              {
+                "Name": "ACCOUNT-RECORD",
+                "Range": "file://cpy/CVACT01Y.cpy:4:0-17:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT01C.cbl:29:11"
+          },
+          {
+            "Variable": "OUT-FILE",
+            "DDNames": [
+              "OUTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "OUT-ACCT-REC",
+                "Range": "file://cbl/CBACT01C.cbl:57:0-69:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBACT01C.cbl:35:11"
+          },
+          {
+            "Variable": "ARRY-FILE",
+            "DDNames": [
+              "ARRYFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "ARR-ARRAY-REC",
+                "Range": "file://cbl/CBACT01C.cbl:72:0-78:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBACT01C.cbl:40:11"
+          },
+          {
+            "Variable": "VBRC-FILE",
+            "DDNames": [
+              "VBRCFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "VBR-REC",
+                "Range": "file://cbl/CBACT01C.cbl:85:0-85:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBACT01C.cbl:45:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT01C.cbl:89:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CODATECN",
+            "Language": "COBOL",
+            "Key": "file://cpy/CODATECN.cpy",
+            "OnDiskPath": "cpy/CODATECN.cpy",
+            "ContentHash": "sha256:8efc6b6d79bd46d65fcdc4e6a8e3778511fca76054f3fbae8e3075b0a2aa8fb1",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT01C.cbl:90:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 36,
+            "NumLinesWithComment": 53
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT01C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT01C.cbl:29:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBACT01C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT01C.cbl:35:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBACT01C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT01C.cbl:40:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBACT01C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT01C.cbl:45:11"
+        }
+      ],
+      "Children": [
+        {
+          "ArtifactKind": "PROGRAM",
+          "ShortName": "COBDATFT",
+          "Language": "ASSEMBLY",
+          "Key": "file://asm/COBDATFT.asm",
+          "Context": "ASSEMBLY",
+          "CallSite": "file://cbl/CBACT01C.cbl:231:16",
+          "OnDiskPath": "asm/COBDATFT.asm",
+          "ContentHash": "sha256:f0f69d4e8a3cd5b378ded9bd9dd4175d5d4c971762b6be82ee4f29ee0ab8dfce",
+          "Charset": "UTF-8",
+          "CallFrameType": "Invocation",
+          "InvocationOperation": "CALL",
+          "Complexity": {
+            "NumLines": 84,
+            "NumLinesWithComment": 84,
+            "ComplexityContribution": 42
+          },
+          "Warnings": [
+            {
+              "Message": "Unresolved ASSEMBLY",
+              "Coordinates": "file://cbl/CBACT01C.cbl:0:0",
+              "UnresolvedEntity": {
+                "Reason": "Unsupported",
+                "Entity": "file://asm/COBDATFT.asm",
+                "Context": "ASSEMBLY"
+              }
+            }
+          ]
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTFILE",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCTFILE-FILE for file://cbl/CBACT01C.cbl",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named OUTFILE",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName OUTFILE for variable OUT-FILE for file://cbl/CBACT01C.cbl",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ARRYFILE",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ARRYFILE for variable ARRY-FILE for file://cbl/CBACT01C.cbl",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named VBRCFILE",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName VBRCFILE for variable VBRC-FILE for file://cbl/CBACT01C.cbl",
+          "Coordinates": "file://cbl/CBACT01C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBACT02C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBACT02C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBACT02C.cbl:0:0",
+      "OnDiskPath": "cbl/CBACT02C.cbl",
+      "ContentHash": "sha256:d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 137,
+        "NumLinesWithComment": 194,
+        "NumLinesNoCopybook": 129,
+        "NumLinesNoCopybookWithComment": 179,
+        "CyclomaticComplexity": 19,
+        "ComplexityContribution": 159
+      },
+      "CobolBindings": {
+        "ProgramID": "CBACT02C",
+        "DDAssignments": [
+          {
+            "Variable": "CARDFILE-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CARDFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-CARDFILE-REC",
+                "Range": "file://cbl/CBACT02C.cbl:38:0-40:0"
+              },
+              {
+                "Name": "CARD-RECORD",
+                "Range": "file://cpy/CVACT02Y.cpy:4:0-11:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT02C.cbl:29:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT02Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT02Y.cpy",
+            "OnDiskPath": "cpy/CVACT02Y.cpy",
+            "ContentHash": "sha256:9f1c62ef31b9d541712f1ed28f79e011ea7338611f5e0f30f2e1cbf624181223",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT02C.cbl:45:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 8,
+            "NumLinesWithComment": 15
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT02C.cbl:29:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named CARDFILE",
+          "Coordinates": "file://cbl/CBACT02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CARDFILE for variable CARDFILE-FILE for file://cbl/CBACT02C.cbl",
+          "Coordinates": "file://cbl/CBACT02C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBACT03C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBACT03C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBACT03C.cbl:0:0",
+      "OnDiskPath": "cbl/CBACT03C.cbl",
+      "ContentHash": "sha256:ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 135,
+        "NumLinesWithComment": 191,
+        "NumLinesNoCopybook": 130,
+        "NumLinesNoCopybookWithComment": 179,
+        "CyclomaticComplexity": 19,
+        "ComplexityContribution": 160
+      },
+      "CobolBindings": {
+        "ProgramID": "CBACT03C",
+        "DDAssignments": [
+          {
+            "Variable": "XREFFILE-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "XREFFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-XREFFILE-REC",
+                "Range": "file://cbl/CBACT03C.cbl:38:0-40:0"
+              },
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT03C.cbl:29:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT03C.cbl:45:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT03C.cbl:29:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named XREFFILE",
+          "Coordinates": "file://cbl/CBACT03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREFFILE-FILE for file://cbl/CBACT03C.cbl",
+          "Coordinates": "file://cbl/CBACT03C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBACT04C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBACT04C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBACT04C.cbl:0:0",
+      "OnDiskPath": "cbl/CBACT04C.cbl",
+      "ContentHash": "sha256:5084bb8b0c9a0f0199f737487ae1863f12e43cabbdc459a62b6b67bedc683cc4",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 600,
+        "NumLinesWithComment": 736,
+        "NumLinesNoCopybook": 552,
+        "NumLinesNoCopybookWithComment": 653,
+        "CyclomaticComplexity": 74,
+        "ComplexityContribution": 646
+      },
+      "CobolBindings": {
+        "ProgramID": "CBACT04C",
+        "DDAssignments": [
+          {
+            "Variable": "TCATBAL-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TCATBALF"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRAN-CAT-BAL-RECORD",
+                "Range": "file://cbl/CBACT04C.cbl:62:0-67:0"
+              },
+              {
+                "Name": "TRAN-CAT-BAL-RECORD",
+                "Range": "file://cpy/CVTRA01Y.cpy:4:0-10:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT04C.cbl:28:11"
+          },
+          {
+            "Variable": "XREF-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "XREFFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-XREFFILE-REC",
+                "Range": "file://cbl/CBACT04C.cbl:70:0-74:0"
+              },
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT04C.cbl:34:11"
+          },
+          {
+            "Variable": "ACCOUNT-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "ACCTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-ACCTFILE-REC",
+                "Range": "file://cbl/CBACT04C.cbl:85:0-87:0"
+              },
+              {
+                "Name": "ACCOUNT-RECORD",
+                "Range": "file://cpy/CVACT01Y.cpy:4:0-17:0"
+              }
+            ],
+            "Mode": "I-O",
+            "Coordinates": "file://cbl/CBACT04C.cbl:41:11"
+          },
+          {
+            "Variable": "DISCGRP-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "DISCGRP"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-DISCGRP-REC",
+                "Range": "file://cbl/CBACT04C.cbl:77:0-82:0"
+              },
+              {
+                "Name": "DIS-GROUP-RECORD",
+                "Range": "file://cpy/CVTRA02Y.cpy:4:0-10:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBACT04C.cbl:47:11"
+          },
+          {
+            "Variable": "TRANSACT-FILE",
+            "DDNames": [
+              "TRANSACT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRANFILE-REC",
+                "Range": "file://cbl/CBACT04C.cbl:90:0-92:0"
+              },
+              {
+                "Name": "TRAN-RECORD",
+                "Range": "file://cpy/CVTRA05Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBACT04C.cbl:53:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA01Y.cpy",
+            "OnDiskPath": "cpy/CVTRA01Y.cpy",
+            "ContentHash": "sha256:50637f13692c89b17a2fc60d249dc54e9eb3569d933afca3cdcf65b491a9d5ba",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT04C.cbl:97:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 7,
+            "NumLinesWithComment": 14
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT04C.cbl:102:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA02Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA02Y.cpy",
+            "OnDiskPath": "cpy/CVTRA02Y.cpy",
+            "ContentHash": "sha256:7828fae489c59944b4310e223028a8d3a525ccf4ead113c062bcaff04b52bf9c",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT04C.cbl:107:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 7,
+            "NumLinesWithComment": 14
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT04C.cbl:112:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA05Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA05Y.cpy",
+            "OnDiskPath": "cpy/CVTRA05Y.cpy",
+            "ContentHash": "sha256:d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBACT04C.cbl:117:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT04C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT04C.cbl:28:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT04C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT04C.cbl:34:11"
+        },
+        {
+          "Type": "readwrite",
+          "Caller": "file://cbl/CBACT04C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT04C.cbl:41:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBACT04C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT04C.cbl:47:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBACT04C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBACT04C.cbl:53:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named TCATBALF",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TCATBALF for variable TCATBAL-FILE for file://cbl/CBACT04C.cbl",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named XREFFILE",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREF-FILE for file://cbl/CBACT04C.cbl",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTFILE",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCOUNT-FILE for file://cbl/CBACT04C.cbl",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named DISCGRP",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName DISCGRP for variable DISCGRP-FILE for file://cbl/CBACT04C.cbl",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANSACT",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANSACT for variable TRANSACT-FILE for file://cbl/CBACT04C.cbl",
+          "Coordinates": "file://cbl/CBACT04C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBCUS01C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBCUS01C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBCUS01C.cbl:0:0",
+      "OnDiskPath": "cbl/CBCUS01C.cbl",
+      "ContentHash": "sha256:233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 150,
+        "NumLinesWithComment": 206,
+        "NumLinesNoCopybook": 130,
+        "NumLinesNoCopybookWithComment": 179,
+        "CyclomaticComplexity": 19,
+        "ComplexityContribution": 160
+      },
+      "CobolBindings": {
+        "ProgramID": "CBCUS01C",
+        "DDAssignments": [
+          {
+            "Variable": "CUSTFILE-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CUSTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-CUSTFILE-REC",
+                "Range": "file://cbl/CBCUS01C.cbl:38:0-40:0"
+              },
+              {
+                "Name": "CUSTOMER-RECORD",
+                "Range": "file://cpy/CVCUS01Y.cpy:4:0-23:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBCUS01C.cbl:29:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVCUS01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVCUS01Y.cpy",
+            "OnDiskPath": "cpy/CVCUS01Y.cpy",
+            "ContentHash": "sha256:944fd9a8eb10a683d0db97b9a87f2151982f649970287eb74358826056af25f8",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBCUS01C.cbl:45:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 20,
+            "NumLinesWithComment": 27
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBCUS01C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBCUS01C.cbl:29:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named CUSTFILE",
+          "Coordinates": "file://cbl/CBCUS01C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CUSTFILE for variable CUSTFILE-FILE for file://cbl/CBCUS01C.cbl",
+          "Coordinates": "file://cbl/CBCUS01C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBEXPORT",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBEXPORT.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBEXPORT.cbl:0:0",
+      "OnDiskPath": "cbl/CBEXPORT.cbl",
+      "ContentHash": "sha256:e5730e3e3303df0067a97fd70574e5a7659c131d4c65176a2dff67d854612ba2",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 532,
+        "NumLinesWithComment": 787,
+        "NumLinesNoCopybook": 398,
+        "NumLinesNoCopybookWithComment": 586,
+        "CyclomaticComplexity": 33,
+        "ComplexityContribution": 364
+      },
+      "CobolBindings": {
+        "ProgramID": "CBEXPORT",
+        "DDAssignments": [
+          {
+            "Variable": "CUSTOMER-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CUSTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CUSTOMER-RECORD",
+                "Range": "file://cpy/CVCUS01Y.cpy:4:0-23:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:35:11"
+          },
+          {
+            "Variable": "ACCOUNT-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "ACCTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "ACCOUNT-RECORD",
+                "Range": "file://cpy/CVACT01Y.cpy:4:0-17:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:41:11"
+          },
+          {
+            "Variable": "XREF-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "XREFFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:47:11"
+          },
+          {
+            "Variable": "TRANSACTION-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TRANSACT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "TRAN-RECORD",
+                "Range": "file://cpy/CVTRA05Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:53:11"
+          },
+          {
+            "Variable": "CARD-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CARDFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CARD-RECORD",
+                "Range": "file://cpy/CVACT02Y.cpy:4:0-11:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:59:11"
+          },
+          {
+            "Variable": "EXPORT-OUTPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "EXPFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "EXPORT-OUTPUT-RECORD",
+                "Range": "file://cbl/CBEXPORT.cbl:92:0-95:0"
+              },
+              {
+                "Name": "EXPORT-RECORD",
+                "Range": "file://cpy/CVEXPORT.cpy:9:0-100:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:65:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVCUS01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVCUS01Y.cpy",
+            "OnDiskPath": "cpy/CVCUS01Y.cpy",
+            "ContentHash": "sha256:944fd9a8eb10a683d0db97b9a87f2151982f649970287eb74358826056af25f8",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:75:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 20,
+            "NumLinesWithComment": 27
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:78:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:81:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA05Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA05Y.cpy",
+            "OnDiskPath": "cpy/CVTRA05Y.cpy",
+            "ContentHash": "sha256:d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:84:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT02Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT02Y.cpy",
+            "OnDiskPath": "cpy/CVACT02Y.cpy",
+            "ContentHash": "sha256:9f1c62ef31b9d541712f1ed28f79e011ea7338611f5e0f30f2e1cbf624181223",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:87:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 8,
+            "NumLinesWithComment": 15
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVEXPORT",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVEXPORT.cpy",
+            "OnDiskPath": "cpy/CVEXPORT.cpy",
+            "ContentHash": "sha256:49d07843c9bd6f1a8f8eeb65f1085dabbced582f825773a7772970d1146409f4",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBEXPORT.cbl:99:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 72,
+            "NumLinesWithComment": 104
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:35:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:41:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:47:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:53:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:59:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBEXPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBEXPORT.cbl:65:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named CUSTFILE",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CUSTFILE for variable CUSTOMER-INPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTFILE",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCOUNT-INPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named XREFFILE",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREF-INPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANSACT",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANSACT for variable TRANSACTION-INPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named CARDFILE",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CARDFILE for variable CARD-INPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named EXPFILE",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName EXPFILE for variable EXPORT-OUTPUT for file://cbl/CBEXPORT.cbl",
+          "Coordinates": "file://cbl/CBEXPORT.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBIMPORT",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBIMPORT.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBIMPORT.cbl:0:0",
+      "OnDiskPath": "cbl/CBIMPORT.cbl",
+      "ContentHash": "sha256:578d11ff8a1d6496a7aab48553138d8e60cdce5db57a146170b14bddb6135056",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 473,
+        "NumLinesWithComment": 692,
+        "NumLinesNoCopybook": 339,
+        "NumLinesNoCopybookWithComment": 491,
+        "CyclomaticComplexity": 26,
+        "ComplexityContribution": 299
+      },
+      "CobolBindings": {
+        "ProgramID": "CBIMPORT",
+        "DDAssignments": [
+          {
+            "Variable": "EXPORT-INPUT",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "EXPFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "EXPORT-INPUT-RECORD",
+                "Range": "file://cbl/CBIMPORT.cbl:79:0-82:0"
+              },
+              {
+                "Name": "EXPORT-RECORD",
+                "Range": "file://cpy/CVEXPORT.cpy:9:0-100:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:37:11"
+          },
+          {
+            "Variable": "CUSTOMER-OUTPUT",
+            "DDNames": [
+              "CUSTOUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CUSTOMER-RECORD",
+                "Range": "file://cpy/CVCUS01Y.cpy:4:0-23:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:43:11"
+          },
+          {
+            "Variable": "ACCOUNT-OUTPUT",
+            "DDNames": [
+              "ACCTOUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "ACCOUNT-RECORD",
+                "Range": "file://cpy/CVACT01Y.cpy:4:0-17:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:48:11"
+          },
+          {
+            "Variable": "XREF-OUTPUT",
+            "DDNames": [
+              "XREFOUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:53:11"
+          },
+          {
+            "Variable": "TRANSACTION-OUTPUT",
+            "DDNames": [
+              "TRNXOUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "TRAN-RECORD",
+                "Range": "file://cpy/CVTRA05Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:58:11"
+          },
+          {
+            "Variable": "CARD-OUTPUT",
+            "DDNames": [
+              "CARDOUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "CARD-RECORD",
+                "Range": "file://cpy/CVACT02Y.cpy:4:0-11:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:63:11"
+          },
+          {
+            "Variable": "ERROR-OUTPUT",
+            "DDNames": [
+              "ERROUT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "ERROR-OUTPUT-RECORD",
+                "Range": "file://cbl/CBIMPORT.cbl:112:0-112:0"
+              },
+              {
+                "Name": "WS-ERROR-RECORD",
+                "Range": "file://cbl/CBIMPORT.cbl:155:0-163:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:68:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVCUS01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVCUS01Y.cpy",
+            "OnDiskPath": "cpy/CVCUS01Y.cpy",
+            "ContentHash": "sha256:944fd9a8eb10a683d0db97b9a87f2151982f649970287eb74358826056af25f8",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:87:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 20,
+            "NumLinesWithComment": 27
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:92:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:97:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA05Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA05Y.cpy",
+            "OnDiskPath": "cpy/CVTRA05Y.cpy",
+            "ContentHash": "sha256:d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:102:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT02Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT02Y.cpy",
+            "OnDiskPath": "cpy/CVACT02Y.cpy",
+            "ContentHash": "sha256:9f1c62ef31b9d541712f1ed28f79e011ea7338611f5e0f30f2e1cbf624181223",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:107:7",
+            "Division": "DATA DIVISION",
+            "Section": "FILE SECTION",
+            "NumLines": 8,
+            "NumLinesWithComment": 15
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVEXPORT",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVEXPORT.cpy",
+            "OnDiskPath": "cpy/CVEXPORT.cpy",
+            "ContentHash": "sha256:49d07843c9bd6f1a8f8eeb65f1085dabbced582f825773a7772970d1146409f4",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBIMPORT.cbl:116:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 72,
+            "NumLinesWithComment": 104
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:37:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:43:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:48:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:53:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:58:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:63:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBIMPORT.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBIMPORT.cbl:68:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named EXPFILE",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName EXPFILE for variable EXPORT-INPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named CUSTOUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CUSTOUT for variable CUSTOMER-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTOUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTOUT for variable ACCOUNT-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named XREFOUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFOUT for variable XREF-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRNXOUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRNXOUT for variable TRANSACTION-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named CARDOUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CARDOUT for variable CARD-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ERROUT",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ERROUT for variable ERROR-OUTPUT for file://cbl/CBIMPORT.cbl",
+          "Coordinates": "file://cbl/CBIMPORT.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBTRN02C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBTRN02C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBTRN02C.cbl:0:0",
+      "OnDiskPath": "cbl/CBTRN02C.cbl",
+      "ContentHash": "sha256:708f3cadc555acab63f11e2f3238f5372ac7180e6b01197bf960d96bf0d2e83f",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 675,
+        "NumLinesWithComment": 823,
+        "NumLinesNoCopybook": 619,
+        "NumLinesNoCopybookWithComment": 732,
+        "CyclomaticComplexity": 82,
+        "ComplexityContribution": 719
+      },
+      "CobolBindings": {
+        "ProgramID": "CBTRN02C",
+        "DDAssignments": [
+          {
+            "Variable": "DALYTRAN-FILE",
+            "DDNames": [
+              "DALYTRAN"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRAN-RECORD",
+                "Range": "file://cbl/CBTRN02C.cbl:67:0-69:0"
+              },
+              {
+                "Name": "DALYTRAN-RECORD",
+                "Range": "file://cpy/CVTRA06Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:29:11"
+          },
+          {
+            "Variable": "TRANSACT-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TRANFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRANFILE-REC",
+                "Range": "file://cbl/CBTRN02C.cbl:72:0-74:0"
+              },
+              {
+                "Name": "TRAN-RECORD",
+                "Range": "file://cpy/CVTRA05Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:34:11"
+          },
+          {
+            "Variable": "XREF-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "XREFFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-XREFFILE-REC",
+                "Range": "file://cbl/CBTRN02C.cbl:77:0-79:0"
+              },
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:40:11"
+          },
+          {
+            "Variable": "DALYREJS-FILE",
+            "DDNames": [
+              "DALYREJS"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-REJS-RECORD",
+                "Range": "file://cbl/CBTRN02C.cbl:82:0-84:0"
+              },
+              {
+                "Name": "REJECT-RECORD",
+                "Range": "file://cbl/CBTRN02C.cbl:176:0-178:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:46:11"
+          },
+          {
+            "Variable": "ACCOUNT-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "ACCTFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-ACCTFILE-REC",
+                "Range": "file://cbl/CBTRN02C.cbl:87:0-89:0"
+              },
+              {
+                "Name": "ACCOUNT-RECORD",
+                "Range": "file://cpy/CVACT01Y.cpy:4:0-17:0"
+              }
+            ],
+            "Mode": "I-O",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:51:11"
+          },
+          {
+            "Variable": "TCATBAL-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TCATBALF"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRAN-CAT-BAL-RECORD",
+                "Range": "file://cbl/CBTRN02C.cbl:92:0-97:0"
+              },
+              {
+                "Name": "TRAN-CAT-BAL-RECORD",
+                "Range": "file://cpy/CVTRA01Y.cpy:4:0-10:0"
+              }
+            ],
+            "Mode": "I-O",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:57:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA06Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA06Y.cpy",
+            "OnDiskPath": "cpy/CVTRA06Y.cpy",
+            "ContentHash": "sha256:c5c69f1b86c5a10156d3c5881d7cf387e6b925aae32825360f85bf4056a554a1",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:102:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA05Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA05Y.cpy",
+            "OnDiskPath": "cpy/CVTRA05Y.cpy",
+            "ContentHash": "sha256:d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:107:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:112:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT01Y.cpy",
+            "OnDiskPath": "cpy/CVACT01Y.cpy",
+            "ContentHash": "sha256:81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:121:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 14,
+            "NumLinesWithComment": 21
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA01Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA01Y.cpy",
+            "OnDiskPath": "cpy/CVTRA01Y.cpy",
+            "ContentHash": "sha256:50637f13692c89b17a2fc60d249dc54e9eb3569d933afca3cdcf65b491a9d5ba",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN02C.cbl:126:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 7,
+            "NumLinesWithComment": 14
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:29:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:34:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:40:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:46:11"
+        },
+        {
+          "Type": "readwrite",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:51:11"
+        },
+        {
+          "Type": "readwrite",
+          "Caller": "file://cbl/CBTRN02C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN02C.cbl:57:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named DALYTRAN",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName DALYTRAN for variable DALYTRAN-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANFILE",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANFILE for variable TRANSACT-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named XREFFILE",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName XREFFILE for variable XREF-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named DALYREJS",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName DALYREJS for variable DALYREJS-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named ACCTFILE",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName ACCTFILE for variable ACCOUNT-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TCATBALF",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TCATBALF for variable TCATBAL-FILE for file://cbl/CBTRN02C.cbl",
+          "Coordinates": "file://cbl/CBTRN02C.cbl:0:0"
+        }
+      ]
+    },
+    {
+      "ArtifactKind": "PROGRAM",
+      "ShortName": "CBTRN03C",
+      "Language": "COBOL",
+      "Key": "file://cbl/CBTRN03C.cbl",
+      "Context": "COBOL",
+      "CallSite": "file://cbl/CBTRN03C.cbl:0:0",
+      "OnDiskPath": "cbl/CBTRN03C.cbl",
+      "ContentHash": "sha256:8691e625502b7efcfd7ba4ae61797132e7b68f3fd5fedcdcc7dd6488f6871eef",
+      "Charset": "UTF-8",
+      "CallFrameType": "Entry",
+      "Complexity": {
+        "NumLines": 632,
+        "NumLinesWithComment": 782,
+        "NumLinesNoCopybook": 545,
+        "NumLinesNoCopybookWithComment": 650,
+        "CyclomaticComplexity": 76,
+        "ComplexityContribution": 652
+      },
+      "CobolBindings": {
+        "ProgramID": "CBTRN03C",
+        "DDAssignments": [
+          {
+            "Variable": "TRANSACT-FILE",
+            "DDNames": [
+              "TRANFILE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRANFILE-REC",
+                "Range": "file://cbl/CBTRN03C.cbl:62:0-65:0"
+              },
+              {
+                "Name": "TRAN-RECORD",
+                "Range": "file://cpy/CVTRA05Y.cpy:4:0-18:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:29:11"
+          },
+          {
+            "Variable": "XREF-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "CARDXREF"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-CARDXREF-REC",
+                "Range": "file://cbl/CBTRN03C.cbl:68:0-70:0"
+              },
+              {
+                "Name": "CARD-XREF-RECORD",
+                "Range": "file://cpy/CVACT03Y.cpy:4:0-8:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:33:11"
+          },
+          {
+            "Variable": "TRANTYPE-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TRANTYPE"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRANTYPE-REC",
+                "Range": "file://cbl/CBTRN03C.cbl:73:0-75:0"
+              },
+              {
+                "Name": "TRAN-TYPE-RECORD",
+                "Range": "file://cpy/CVTRA03Y.cpy:4:0-7:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:39:11"
+          },
+          {
+            "Variable": "TRANCATG-FILE",
+            "VSAMType": "KSDS",
+            "DDNames": [
+              "TRANCATG"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-TRAN-CAT-RECORD",
+                "Range": "file://cbl/CBTRN03C.cbl:78:0-82:0"
+              },
+              {
+                "Name": "TRAN-CAT-RECORD",
+                "Range": "file://cpy/CVTRA04Y.cpy:4:0-9:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:45:11"
+          },
+          {
+            "Variable": "REPORT-FILE",
+            "DDNames": [
+              "TRANREPT"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-REPTFILE-REC",
+                "Range": "file://cbl/CBTRN03C.cbl:85:0-85:0"
+              }
+            ],
+            "Mode": "OUTPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:51:11"
+          },
+          {
+            "Variable": "DATE-PARMS-FILE",
+            "DDNames": [
+              "DATEPARM"
+            ],
+            "RecordVariables": [
+              {
+                "Name": "FD-DATEPARM-REC",
+                "Range": "file://cbl/CBTRN03C.cbl:88:0-88:0"
+              },
+              {
+                "Name": "WS-DATEPARM-RECORD",
+                "Range": "file://cbl/CBTRN03C.cbl:122:0-125:0"
+              }
+            ],
+            "Mode": "INPUT",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:55:11"
+          }
+        ],
+        "Copybooks": [
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA05Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA05Y.cpy",
+            "OnDiskPath": "cpy/CVTRA05Y.cpy",
+            "ContentHash": "sha256:d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:93:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 15,
+            "NumLinesWithComment": 22
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVACT03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVACT03Y.cpy",
+            "OnDiskPath": "cpy/CVACT03Y.cpy",
+            "ContentHash": "sha256:ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:98:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 5,
+            "NumLinesWithComment": 12
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA03Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA03Y.cpy",
+            "OnDiskPath": "cpy/CVTRA03Y.cpy",
+            "ContentHash": "sha256:fb15dbc4a6924cbddce0704932f9e61c067ac10004cd00839dff0ed7c7bb0667",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:103:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 4,
+            "NumLinesWithComment": 11
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA04Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA04Y.cpy",
+            "OnDiskPath": "cpy/CVTRA04Y.cpy",
+            "ContentHash": "sha256:89803bc13a06347e1f3d8a599a5383b87235b203dce9f18a486bc233186479f8",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:108:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 6,
+            "NumLinesWithComment": 13
+          },
+          {
+            "ArtifactKind": "COPYBOOK",
+            "ShortName": "CVTRA07Y",
+            "Language": "COBOL",
+            "Key": "file://cpy/CVTRA07Y.cpy",
+            "OnDiskPath": "cpy/CVTRA07Y.cpy",
+            "ContentHash": "sha256:72ba597b1a40e1e6cf908e15da9e6a818a0ab899ef1d27d15edeb074963102fa",
+            "Charset": "UTF-8",
+            "Context": "COBOL_COPYBOOK",
+            "Coordinates": "file://cbl/CBTRN03C.cbl:113:7",
+            "Division": "DATA DIVISION",
+            "Section": "WORKING-STORAGE SECTION",
+            "NumLines": 57,
+            "NumLinesWithComment": 74
+          }
+        ]
+      },
+      "DataFlows": [
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:29:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:33:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:39:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:45:11"
+        },
+        {
+          "Type": "write",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:51:11"
+        },
+        {
+          "Type": "read",
+          "Caller": "file://cbl/CBTRN03C.cbl",
+          "CallerContext": "COBOL",
+          "CallerCoordinates": "file://cbl/CBTRN03C.cbl:55:11"
+        }
+      ],
+      "Warnings": [
+        {
+          "Message": "failed to fetch: could not find DD group named TRANFILE",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANFILE for variable TRANSACT-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named CARDXREF",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName CARDXREF for variable XREF-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANTYPE",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANTYPE for variable TRANTYPE-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANCATG",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANCATG for variable TRANCATG-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named TRANREPT",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName TRANREPT for variable REPORT-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "failed to fetch: could not find DD group named DATEPARM",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        },
+        {
+          "Message": "Failed to fetch DD references with DDName DATEPARM for variable DATE-PARMS-FILE for file://cbl/CBTRN03C.cbl",
+          "Coordinates": "file://cbl/CBTRN03C.cbl:0:0"
+        }
+      ]
+    }
+  ],
+  "DebugInformation": {
+    
+  }
+}

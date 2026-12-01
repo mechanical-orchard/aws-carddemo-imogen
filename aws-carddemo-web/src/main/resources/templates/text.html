@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<!-- A page of plain text, in ${text}: shown when a conversation ends without a screen. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: plain('CardDemo', ~{::main})}">
+<body>
+<main>
+  <p class="plain-text" data-plain-text th:text="${text}"></p>
+  <p><a th:href="@{/}" href="/">Go to the sign-on screen</a></p>
+</main>
+</body>
+</html>

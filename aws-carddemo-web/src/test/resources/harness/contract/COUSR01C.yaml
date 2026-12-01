@@ -1,0 +1,12 @@
+# COUSR01C adds one record to USRSEC (WRITE-USER-SEC-FILE) and changes no existing one, so there
+# is no second record to protect. The sample file holds USER0001 to USER0005; USER0006 is new.
+record_file: USRSEC
+record_a: "USER0006"
+load_a: []
+save:
+  - {FNAME: "JOHN", LNAME: "SMITH", USERID: "USER0006", PASSWD: "PASSWORD", USRTYPE: "U", key: ENTER}
+success: "User USER0006 has been added ..."
+# A user id that is on file is refused by the write itself.
+error:
+  post: {FNAME: "JOHN", LNAME: "SMITH", USERID: "USER0001", PASSWD: "PASSWORD", USRTYPE: "U", key: ENTER}
+  message: "User ID already exist..."

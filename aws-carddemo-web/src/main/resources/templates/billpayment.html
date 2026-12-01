@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Bill Payment. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Bill payment', ~{::main})}">
+<body>
+<main>
+  <h1>Bill Payment</h1>
+  <p>
+    <span th:replace="~{fields :: inputField(${form.accountNumber}, 'Enter Acct ID:')}"></span>
+  </p>
+  <p class="divider">----------------------------------------------------------------------</p>
+  <p>
+    <span class="field"><span class="caption">Your current balance is: </span>
+      <span th:replace="~{fields :: outputField(${form.balance})}"></span></span>
+  </p>
+  <p>
+    <span th:replace="~{fields :: inputField(${form.confirmation}, 'Do you want to pay your balance now. Please confirm: ')}"></span>
+    <span class="caption">(Y/N)</span>
+  </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- The card update form. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Credit card update', ~{::main})}">
+<body>
+<main>
+  <h1>Update Credit Card Details</h1>
+  <div class="form">
+    <p><span th:replace="~{fields :: inputField(${form.accountNumber}, 'Account Number    :')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.cardNumber}, 'Card Number       :')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.embossedName}, 'Name on card      :')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.activeStatus}, 'Card Active Y/N   : ')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.expiryMonth}, 'Expiry Date       : ')}"></span>
+      <span class="caption">/</span>
+      <span th:replace="~{fields :: compactField(${form.expiryYear}, 'Expiry year')}"></span>
+      <span th:replace="~{fields :: outputField(${form.expiryDay})}"></span>
+    </p>
+  </div>
+  <p class="notice"><span th:replace="~{fields :: compactField(${form.informationLine}, 'Information')}"></span></p>
+  <p class="legend">
+    <span th:replace="~{fields :: outputField(${form.keyLine})}"></span>
+    <span th:replace="~{fields :: compactField(${form.saveKeyLine}, 'Keys of a validated change')}"></span>
+  </p>
+</main>
+</body>
+</html>

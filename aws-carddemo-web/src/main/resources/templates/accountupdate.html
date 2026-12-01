@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- The Account Update page. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Account update', ~{::main})}">
+<body>
+<main>
+  <h1>Update Account</h1>
+  <div class="form columns">
+    <p><span th:replace="~{fields :: inputField(${form.accountNumber}, 'Account Number :')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.activeStatus}, 'Active Y/N: ')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.openYear}, 'Opened :')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.openMonth}, 'Month opened')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.openDay}, 'Day opened')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.creditLimit}, 'Credit Limit        :')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.expiryYear}, 'Expiry :')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.expiryMonth}, 'Month of expiry')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.expiryDay}, 'Day of expiry')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.cashCreditLimit}, 'Cash credit Limit   :')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.reissueYear}, 'Reissue:')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.reissueMonth}, 'Month of reissue')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.reissueDay}, 'Day of reissue')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.currentBalance}, 'Current Balance     :')}"></span></p>
+    <p class="second"><span th:replace="~{fields :: inputField(${form.currentCycleCredit}, 'Current Cycle Credit:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.groupId}, 'Account Group:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.currentCycleDebit}, 'Current Cycle Debit :')}"></span></p>
+  </div>
+  <h2>Customer Details</h2>
+  <div class="form columns">
+    <p><span th:replace="~{fields :: inputField(${form.customerNumber}, 'Customer id  :')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.ssnPart1}, 'SSN:')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.ssnPart2}, 'Second part of the SSN')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.ssnPart3}, 'Third part of the SSN')}"></span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.birthYear}, 'Date of birth:')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.birthMonth}, 'Month of birth')}"></span>
+      <span class="caption">-</span>
+      <span th:replace="~{fields :: compactField(${form.birthDay}, 'Day of birth')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.ficoScore}, 'FICO Score:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.firstName}, 'First Name')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.middleName}, 'Middle Name: ')}"></span></p>
+    <p class="wide"><span th:replace="~{fields :: inputField(${form.lastName}, 'Last Name : ')}"></span></p>
+    <p class="wide">
+      <span th:replace="~{fields :: inputField(${form.addressLine1}, 'Address:')}"></span>
+      <span class="aside"><span th:replace="~{fields :: inputField(${form.state}, 'State ')}"></span></span>
+    </p>
+    <p class="wide continued">
+      <span th:replace="~{fields :: compactField(${form.addressLine2}, 'Second address line')}"></span>
+      <span class="aside"><span th:replace="~{fields :: inputField(${form.zip}, 'Zip')}"></span></span>
+    </p>
+    <p class="wide">
+      <span th:replace="~{fields :: inputField(${form.city}, 'City ')}"></span>
+      <span class="aside"><span th:replace="~{fields :: inputField(${form.country}, 'Country')}"></span></span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.phone1Area}, 'Phone 1:')}"></span>
+      <span th:replace="~{fields :: compactField(${form.phone1Prefix}, 'Prefix of phone 1')}"></span>
+      <span th:replace="~{fields :: compactField(${form.phone1Line}, 'Line number of phone 1')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.governmentId}, 'Government Issued Id Ref    : ')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.phone2Area}, 'Phone 2:')}"></span>
+      <span th:replace="~{fields :: compactField(${form.phone2Prefix}, 'Prefix of phone 2')}"></span>
+      <span th:replace="~{fields :: compactField(${form.phone2Line}, 'Line number of phone 2')}"></span>
+    </p>
+    <p><span th:replace="~{fields :: inputField(${form.eftAccountId}, 'EFT Account Id: ')}"></span></p>
+    <p class="second"><span th:replace="~{fields :: inputField(${form.primaryCardHolder}, 'Primary Card Holder Y/N:')}"></span></p>
+  </div>
+  <p class="notice"><span th:replace="~{fields :: outputField(${form.informationLine})}"></span></p>
+  <p class="legend">
+    <span th:replace="~{fields :: outputField(${form.keyLegend})}"></span>
+    <span th:replace="~{fields :: outputField(${form.saveKeyLegend})}"></span>
+    <span th:replace="~{fields :: outputField(${form.cancelKeyLegend})}"></span>
+  </p>
+</main>
+</body>
+</html>

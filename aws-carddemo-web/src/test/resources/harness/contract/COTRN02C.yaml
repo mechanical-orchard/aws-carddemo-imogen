@@ -1,0 +1,31 @@
+# COTRN02C adds one record to TRANSACT (WRITE-TRANSACT-FILE) under the highest transaction id on
+# file plus one. It changes no existing record and fetches none to edit, so there is no second
+# record to protect and no field that identifies a record being edited. Enter with Y in the
+# confirmation field adds at once when every field passes. In AWS's sample data the highest
+# transaction id is 0000000996722787 and account 00000000001 has the card 9680294154603697; the
+# values below are those of that last transaction, with a processing date added (the program
+# refuses an empty one).
+record_file: TRANSACT
+record_a: "0000000996722788"
+load_a: []
+save:
+  - ACTIDIN: "00000000001"
+    TTYPCD: "01"
+    TCATCD: "0001"
+    TRNSRC: "POS TERM"
+    TDESC: "Purchase at Kilback LLC"
+    TRNAMT: "+00000603.22"
+    TORIGDT: "2022-06-10"
+    TPROCDT: "2022-06-11"
+    MID: "800000000"
+    MNAME: "Kilback LLC"
+    MCITY: "Cummeratamouth"
+    MZIP: "53200-7529"
+    CONFIRM: "Y"
+    key: ENTER
+# The whole message is 'Transaction added successfully.  Your Tran ID is 0000000996722788.'
+success: "Your Tran ID is 0000000996722788."
+# Enter with neither an account number nor a card number looks nothing up.
+error:
+  post: {ACTIDIN: "", CARDNIN: "", key: ENTER}
+  message: "Account or Card Number must be entered..."

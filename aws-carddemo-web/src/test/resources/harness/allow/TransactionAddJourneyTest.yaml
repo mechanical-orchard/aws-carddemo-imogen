@@ -1,0 +1,1 @@
+- {test: aNegativeAndAPositiveAmountOnAllThreeScreens, step: -1, dataset: TRANSACT, range: "142-142", reason: "The last byte of the signed amount TRAN-AMT (CVTRA05Y.cpy 10) holds the sign together with the last digit. The Java writes that byte as a mainframe does. Written by ADD-TRANSACTION, COTRN02C.cbl 456-458."}

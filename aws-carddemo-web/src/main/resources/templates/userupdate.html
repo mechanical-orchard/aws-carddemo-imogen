@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- The form that updates a user. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Update user', ~{::main})}">
+<body>
+<main>
+  <h1>Update User</h1>
+  <div class="form columns">
+    <p class="wide"><span th:replace="~{fields :: inputField(${form.userId}, 'Enter User ID:')}"></span></p>
+    <p class="divider wide">**********************************************************************</p>
+    <p><span th:replace="~{fields :: inputField(${form.firstName}, 'First Name:')}"></span></p>
+    <p><span th:replace="~{fields :: inputField(${form.lastName}, 'Last Name:')}"></span></p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.password}, 'Password:')}"></span>
+      <span class="caption">(8 Char)</span>
+    </p>
+    <p>
+      <span th:replace="~{fields :: inputField(${form.userType}, 'User Type: ')}"></span>
+      <span class="caption">(A=Admin, U=User)</span>
+    </p>
+  </div>
+</main>
+</body>
+</html>

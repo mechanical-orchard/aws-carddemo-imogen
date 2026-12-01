@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- The transaction view screen. -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: screen(${page}, 'Transaction view', ~{::main})}">
+<body>
+<main>
+  <h1>View Transaction</h1>
+  <div class="form columns">
+    <p class="wide"><span th:replace="~{fields :: inputField(${form.typedTransactionId}, 'Enter Tran ID:')}"></span></p>
+    <p class="divider wide">----------------------------------------------------------------------</p>
+    <p>
+      <span class="field"><span class="caption">Transaction ID:</span>
+        <span th:replace="~{fields :: outputField(${form.transactionId})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Card Number:</span>
+        <span th:replace="~{fields :: outputField(${form.cardNumber})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Type CD:</span>
+        <span th:replace="~{fields :: outputField(${form.typeCode})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Category CD:</span>
+        <span th:replace="~{fields :: outputField(${form.categoryCode})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">Source:</span>
+        <span th:replace="~{fields :: outputField(${form.source})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">Description:</span>
+        <span th:replace="~{fields :: outputField(${form.description})}"></span></span>
+    </p>
+    <p class="wide">
+      <span class="field"><span class="caption">Amount:</span>
+        <span th:replace="~{fields :: outputField(${form.amount})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Orig Date:</span>
+        <span th:replace="~{fields :: outputField(${form.originDate})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Proc Date:</span>
+        <span th:replace="~{fields :: outputField(${form.processingDate})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Merchant ID:</span>
+        <span th:replace="~{fields :: outputField(${form.merchantId})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Merchant Name:</span>
+        <span th:replace="~{fields :: outputField(${form.merchantName})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Merchant City:</span>
+        <span th:replace="~{fields :: outputField(${form.merchantCity})}"></span></span>
+    </p>
+    <p>
+      <span class="field"><span class="caption">Merchant Zip:</span>
+        <span th:replace="~{fields :: outputField(${form.merchantZip})}"></span></span>
+    </p>
+  </div>
+</main>
+</body>
+</html>

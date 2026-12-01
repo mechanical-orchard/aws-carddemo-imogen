@@ -1,0 +1,31 @@
+# COACTUPC rewrites one account record (ACCTDAT) and the customer record its cross-reference row
+# names (CUSTDAT), both in 9600-WRITE-PROCESSING: Enter with an account number shows the account,
+# Enter with changes validates them, F5 saves. In AWS's sample data account 00000000001 belongs to
+# customer 000000001 (Immanuel Kessler) and account 00000000002 to customer 000000002.
+record_file: ACCTDAT
+record_a: "00000000001"
+record_b: "00000000002"
+# ACCTSID identifies the account. From the page that shows the details on, the field is protected
+# (3310-PROTECT-ALL-ATTRS), so a save cannot name another account than the one that was fetched.
+key_fields: [ACCTSID]
+key_value_b: "00000000002"
+load_a:
+  - {ACCTSID: "00000000001", key: ENTER}
+load_b:
+  - {ACCTSID: "00000000002", key: ENTER}
+# As stored, customer 000000001 does not pass three edits of 1200-EDIT-MAP-INPUTS: the FICO score
+# 274 (1275-EDIT-FICO-SCORE accepts 300 to 850), the area code 373 of phone 2 (not in the table
+# 1260-EDIT-US-PHONE-NUM looks up) and state NC with zip 12546 (1280-EDIT-US-STATE-ZIP-CD; zips
+# that begin with 12 belong to NY). The first step corrects the three and raises the credit limit
+# from 2,020.00 to 2,500.00; it is answered with 'Changes validated.Press F5 to save'. The second
+# step saves.
+save:
+  - {ACRDLIM: "2500.00", ACSTFCO: "700", ACSPH2A: "212", ACSSTTE: "NY", key: ENTER}
+  - {key: F5}
+# After a save ERRMSG is empty: the confirmation 'Changes committed to database' is shown in
+# INFOMSG (3250-SETUP-INFOMSG).
+success: ""
+# Enter with no account number looks nothing up.
+error:
+  post: {ACCTSID: "", key: ENTER}
+  message: "No input received"
