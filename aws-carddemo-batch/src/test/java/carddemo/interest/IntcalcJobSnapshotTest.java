@@ -27,7 +27,7 @@ class IntcalcJobSnapshotTest {
 
     @Test
     @DisplayName("Month end: six accounts with own-group rates, a fall-back to DEFAULT, a 0.00% rate and a "
-            + "credit balance last; six interest transactions and the first five accounts updated")
+            + "credit balance last; six interest transactions and all six accounts updated")
     void monthEnd(@TempDir Path folder) throws Exception {
         IntcalcDay day = IntcalcDay.threeAccounts()
                 // An account in a group with no rates of its own: DEFAULT's 12.00% applies.

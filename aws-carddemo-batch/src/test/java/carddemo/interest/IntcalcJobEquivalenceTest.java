@@ -98,7 +98,9 @@ class IntcalcJobEquivalenceTest {
      *
      * Each account starts with a cycle credit and a cycle debit that are not zero. The original
      * adds an account's interest to its balance, and clears both cycle amounts, only when the
-     * next account begins, so accounts 1 and 2 are updated and account 3 is left as it was.
+     * next account begins, so it updates accounts 1 and 2 and leaves account 3 as it was. The Java
+     * updates account 3 as well, since requirement INTCALC-E2 was changed: account 3 is left out of
+     * the comparison and checked against the figures written here.
      */
     @Test
     void severalAccountsAndCategories(@TempDir Path tmp) throws Exception {
@@ -152,10 +154,19 @@ class IntcalcJobEquivalenceTest {
                 .of(cobol, job)
                 .exitCodes()
                 .console(ConsoleBytes.masking(JobProcess.JAVA_STARTUP_NOTICE))
-                .records(ACCTFILE, ComparisonPolicy.recordsChanged())
                 .records(TRANSACT, ComparisonPolicy.recordsChanged())
                 .evaluate()
                 .assertPasses();
+        AccountFileComparison.sameExceptAccount(
+                3L,
+                bytesOf(cobol.get(RecordsContent.class, ACCTFILE)),
+                bytesOf(job.get(RecordsContent.class, ACCTFILE)));
+
+        // 77.77 at 12.35% is 0.80, added to -75.25; both cycle amounts are cleared.
+        assertThat(job.get(RecordsContent.class, ACCTFILE).records())
+                .as(Cbact04cRules.E2)
+                .extracting(record -> InterestRun.Account.of(record.bytes()))
+                .contains(InterestRun.Account.active(3, "-74.45", "0.00", "0.00"));
     }
 
     private static RecordsChanged.Record categoryBalance(long acctId, String typeCd, int catCd,
@@ -200,6 +211,10 @@ class IntcalcJobEquivalenceTest {
         a.zipCode().set("12345");
         a.disclosureGroup().set(groupId);
         return keyed(a.getBytes(), 11);
+    }
+
+    private static List<byte[]> bytesOf(RecordsContent file) {
+        return file.records().stream().map(RecordsChanged.Record::bytes).toList();
     }
 
     private static RecordsChanged.Record keyed(byte[] image, int keyLength) {

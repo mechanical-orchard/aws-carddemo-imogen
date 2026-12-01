@@ -45,8 +45,12 @@ import org.junit.jupiter.api.TestInfo;
  * the Java's, so every figure written in a test is confirmed against the original each time the
  * test runs. {@link #outputsMatch} then compares the two runs byte for byte.
  *
+ * <p>Where a requirement was changed after the Java replaced the original, the two runs differ on
+ * purpose. {@link #javaShows} applies the changed requirement's expected figures to the Java alone,
+ * and {@link #originalShows} states what the original still does.
+ *
  * <p>With {@code -Dcarddemo.oracle=skip} the oracle is not run: the expected figures are
- * applied to the Java alone and {@link #outputsMatch} does nothing.
+ * applied to the Java alone, and {@link #originalShows} and {@link #outputsMatch} do nothing.
  */
 public final class BothRuns {
 
@@ -160,6 +164,38 @@ public final class BothRuns {
               + others
               + "\n\n"
               + String.join("\n\n", failures));
+    }
+    return this;
+  }
+
+  /**
+   * Applies expected results to the Java's run alone. For a requirement that was changed after the
+   * Java replaced the original: there the requirement, not the original, says what is right.
+   */
+  public <R> BothRuns javaShows(
+      Function<RunResult, R> view, BiConsumer<R, SoftAssertions> expected) {
+    return oneShows(JAVA, java, view, expected);
+  }
+
+  /**
+   * Applies expected results to the original's run alone, to state what the original does where
+   * the Java no longer follows it. Does nothing when the original is not run.
+   */
+  public <R> BothRuns originalShows(
+      Function<RunResult, R> view, BiConsumer<R, SoftAssertions> expected) {
+    return original == null ? this : oneShows(ORIGINAL, original, view, expected);
+  }
+
+  private <R> BothRuns oneShows(
+      String who,
+      Evidence evidence,
+      Function<RunResult, R> view,
+      BiConsumer<R, SoftAssertions> expected) {
+    List<String> failures = new ArrayList<>();
+    apply(who, evidence, view, expected, failures, new ArrayList<>(), new ArrayList<>());
+    if (!failures.isEmpty()) {
+      throw new AssertionError(
+          "Expected results not shown by " + who + "\n\n" + String.join("\n\n", failures));
     }
     return this;
   }

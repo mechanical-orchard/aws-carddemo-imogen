@@ -42,6 +42,11 @@ import org.junit.jupiter.api.io.TempDir;
 /**
  * Runs the original COBOL program CBACT04C (step 15 of the INTCALC job) and the Java on the same
  * input, states what each case shows, and compares the two byte for byte.
+ *
+ * <p>One requirement, INTCALC-E2, was changed after the Java replaced the original: the Java
+ * updates the last account that has category balances, and the original does not. Each case states
+ * that account's figures for the Java alone and leaves that one account out of the comparison of
+ * the account file. Everything else is compared with the original as before.
  */
 @Tag("mobuild")
 class CBACT04CVerifyTest {
@@ -115,6 +120,20 @@ class CBACT04CVerifyTest {
 
   private static BothRuns runBoth(ExecutionPlan plan, Path tmp, TestInfo info) throws Exception {
     return BothRuns.run("CBACT04C", InterestPosting::new, plan, tmp, info);
+  }
+
+  // --- The account file, where requirement INTCALC-E2 was changed -------------
+
+  /**
+   * The two runs leave the same account file, byte for byte, apart from the account with this
+   * number: the last account that has category balances, which the Java updates and the original
+   * does not.
+   */
+  private static void accountFilesMatchExceptAccount(long number, BothRuns runs) {
+    if (BothRuns.originalIsRun()) {
+      AccountFileComparison.sameExceptAccount(
+          number, runs.original().records("ACCTFILE"), runs.java().records("ACCTFILE"));
+    }
   }
 
   // --- VSAM record helper -----------------------------------------------------
@@ -215,16 +234,17 @@ class CBACT04CVerifyTest {
           .as(D4)
           .extracting(InterestTransaction::originTimestamp, InterestTransaction::processingTimestamp)
           .containsExactly("2022-07-18-00.00.00.000000", "2022-07-18-00.00.00.000000");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "0.00", "0.00", "0.00"));
       check.assertThat(run.printedLines()).as(G1 + "; " + G3).startsWith(InterestRun.START).endsWith(InterestRun.END);
       check.assertThat(run.balancesPrinted()).as(G2).containsExactly("00000000001PU0001");
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "15.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -272,14 +292,15 @@ class CBACT04CVerifyTest {
           .extracting(InterestTransaction::cardNumber)
           .containsExactly("0000000000000001", "0000000000000002");
       check.assertThat(run.account(1)).as(E1).isEqualTo(Account.active(1, "5.00", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "0.00", "0.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "8.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -321,14 +342,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.printedLines())
           .as(G4)
           .containsSubsequence("DISCLOSURE GROUP RECORD MISSING", "TRY WITH DEFAULT GROUP CODE");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "0.00", "0.00", "0.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "12.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -512,14 +534,15 @@ class CBACT04CVerifyTest {
               InterestTransaction::merchantCity,
               InterestTransaction::merchantZip)
           .containsExactly("01", 5, "System", "Int. for a/c 00000000001", 0L, "", "", "");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "0.00", "0.00", "0.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "17.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -806,14 +829,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.interestTransaction(1).amount())
           .as(C3)
           .isEqualByComparingTo("-7.50");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1000.00", "0.00", "0.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "992.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -822,9 +846,9 @@ class CBACT04CVerifyTest {
    */
   @Test
   @DisplayName(
-      "The last account earns $6.00 yet keeps its $0.00 balance, while the one before gets $12.00"
-          + " (as the original behaves)")
-  void lastAccountKeepsItsBalanceWhileTheOneBeforeIsUpdated(@TempDir Path tmp, TestInfo info) throws Exception {
+      "The last account earns $6.00 and goes from $0.00 to $6.00, as the one before goes to $12.00"
+          + " (changed from the original)")
+  void lastAccountIsUpdatedLikeTheOneBefore(@TempDir Path tmp, TestInfo info) throws Exception {
     ExecutionPlan plan =
         ExecutionPlan.builder()
             .bindings(bindings())
@@ -852,7 +876,6 @@ class CBACT04CVerifyTest {
 
     runs.eachShows(InterestRun::of, (run, check) -> {
       check.assertThat(run.returnCode()).as(G3).isZero();
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "0.00", "0.00"));
       check.assertThat(run.account(1)).as(E1).isEqualTo(Account.active(1, "12.00", "0.00", "0.00"));
       check.assertThat(run.interestTransaction(1).amount()).as(B2).isEqualByComparingTo("12.00");
       check.assertThat(run.timesPrinted("DISCLOSURE GROUP RECORD MISSING")).as(G4).isEqualTo(1);
@@ -860,12 +883,18 @@ class CBACT04CVerifyTest {
       check.assertThat(run.interestTransaction(2).cardNumber()).as(D6).isEqualTo("0000000000000002");
       check.assertThat(run.interestTransaction(2).amount()).as(D1).isEqualByComparingTo("6.00");
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "6.00", "0.00", "0.00")));
+    runs.originalShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2))
+            .as("the original does not update the last account")
+            .isEqualTo(Account.active(2, "0.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   // --- An account with more than one card ---------------------------------------
@@ -990,14 +1019,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(E1 + "; " + E3)
           .isEqualTo(Account.active(1, "1001.02", "0.00", "0.00"));
-      check.assertThat(run.account(3)).as(E2).isEqualTo(Account.active(3, "-75.25", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(3)).as(E2).isEqualTo(Account.active(3, "-74.45", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(3, runs);
   }
 
   // --- Cases found by the concolic testing engine ---------------------------------
@@ -1052,14 +1082,15 @@ class CBACT04CVerifyTest {
           .containsExactly(
               new BigDecimal("0.00"), new BigDecimal("3.00"), new BigDecimal("2.25"), new BigDecimal("0.00"));
       check.assertThat(run.interestTransactions()).as(D1).hasSize(4);
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "5.25", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -1248,14 +1279,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C3 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.active(1, "998.98", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "10.29", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1311,14 +1343,15 @@ class CBACT04CVerifyTest {
           .isEqualTo("Int. for a/c 00000000002");
       check.assertThat(run.interestTransaction(1).id()).as(D2).isEqualTo("2022071800000001");
       check.assertThat(run.interestTransaction(2).id()).as(D2).isEqualTo("2022071800000002");
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "2500.50", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "2520.51", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1365,14 +1398,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C5 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.inactive(1, "1015.00", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "7.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1506,14 +1540,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C3 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.active(1, "990.00", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "7.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1560,14 +1595,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C4 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.active(1, "1002.04", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "1.02", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1608,14 +1644,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.interestTransaction(1).id()).as(D2).isEqualTo("2022071800000001");
       check.assertThat(run.interestTransaction(2).id()).as(D2).isEqualTo("2022071800000002");
       check.assertThat(run.interestTransactions()).as(D1).hasSize(2);
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "30.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -1654,14 +1691,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.returnCode()).as(G3).isZero();
       check.assertThat(run.interestTransactions()).as(D1).hasSize(1);
       check.assertThat(run.interestTransaction(1).amount()).as(C1).isEqualByComparingTo("15.00");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1000.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1015.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -1711,14 +1749,15 @@ class CBACT04CVerifyTest {
           .isEqualTo(Account.active(1, "1030.00", "0.00", "0.00"));
       check.assertThat(run.interestTransaction(3).amount()).as(C1).isEqualByComparingTo("5.00");
       check.assertThat(run.interestTransactions()).as(D1).hasSize(3);
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "5.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   // The time of day this case runs at, on the whole second: the runs take the clock to the second.
@@ -1760,14 +1799,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.returnCode()).as(G3).isZero();
       check.assertThat(run.interestTransaction(1).id()).as(D2).isEqualTo("2022071800000001");
       check.assertThat(run.interestTransaction(1).amount()).as(C1).isEqualByComparingTo("15.00");
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1000.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1015.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -1819,14 +1859,15 @@ class CBACT04CVerifyTest {
           .as(D1)
           .extracting(InterestTransaction::description)
           .containsExactly("Int. for a/c 00000000001", "Int. for a/c 00000000003");
-      check.assertThat(run.account(3)).as(E2).isEqualTo(Account.active(3, "1000.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(3)).as(E2).isEqualTo(Account.active(3, "1015.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(3, runs);
   }
 
   /**
@@ -1874,14 +1915,15 @@ class CBACT04CVerifyTest {
           .as(C1)
           .extracting(InterestTransaction::amount)
           .containsExactly(new BigDecimal("15.00"), new BigDecimal("7.50"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "7.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -1930,12 +1972,14 @@ class CBACT04CVerifyTest {
           .as(E1 + "; " + E3)
           .isEqualTo(Account.active(1, "15.00", "0.00", "0.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "15.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   // --- Signs, the DEFAULT group's own rates, the last account with balances, missing files ---
@@ -1985,14 +2029,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C3 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.active(1, "1010.00", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "7.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -2040,14 +2085,15 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(C3 + "; " + E1 + "; " + E3)
           .isEqualTo(Account.active(1, "998.98", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "0.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "7.50", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
@@ -2099,14 +2145,15 @@ class CBACT04CVerifyTest {
           .containsExactly(new BigDecimal("10.00"), new BigDecimal("5.00"), new BigDecimal("20.00"));
       check.assertThat(run.timesPrinted("DISCLOSURE GROUP RECORD MISSING")).as(G4).isEqualTo(3);
       check.assertThat(run.timesPrinted("TRY WITH DEFAULT GROUP CODE")).as(G4).isEqualTo(3);
-      check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1000.00", "10.00", "-5.00"));
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(1)).as(E2).isEqualTo(Account.active(1, "1035.00", "0.00", "0.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(1, runs);
   }
 
   /**
@@ -2117,9 +2164,9 @@ class CBACT04CVerifyTest {
    */
   @Test
   @DisplayName(
-      "The last account that has balances, 00000000002, is not updated although account 00000000003"
-          + " follows it in the account file")
-  void lastAccountWithBalancesIsNotUpdatedEvenWhenAnotherAccountFollowsItOnFile(
+      "The last account that has balances, 00000000002, is updated; account 00000000003, which"
+          + " follows it in the account file and has none, is left as it was")
+  void lastAccountWithBalancesIsUpdatedWhenAnotherAccountFollowsItOnFile(
       @TempDir Path tmp, TestInfo info) throws Exception {
     ExecutionPlan plan =
         ExecutionPlan.builder()
@@ -2154,7 +2201,6 @@ class CBACT04CVerifyTest {
       check.assertThat(run.account(1))
           .as(E1 + "; " + E3)
           .isEqualTo(Account.active(1, "1015.00", "0.00", "0.00"));
-      check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "1000.00", "10.00", "-5.00"));
       check.assertThat(run.account(3)).as(E4).isEqualTo(Account.active(3, "1000.00", "10.00", "-5.00"));
       check.assertThat(run.interestTransactions())
           .as(D1)
@@ -2173,12 +2219,18 @@ class CBACT04CVerifyTest {
               InterestTransaction::merchantZip)
           .containsExactly("01", 5, "System", "Int. for a/c 00000000002", 0L, "", "", "");
     });
+    runs.javaShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2)).as(E2).isEqualTo(Account.active(2, "1007.50", "0.00", "0.00")));
+    runs.originalShows(InterestRun::of, (run, check) ->
+        check.assertThat(run.account(2))
+            .as("the original does not update the last account")
+            .isEqualTo(Account.active(2, "1000.00", "10.00", "-5.00")));
 
     runs.outputsMatch(same -> same
         .exitCodes()
         .console()
-        .records(ACCTFILE, ComparisonPolicy.recordsChanged())
         .records(TRANSACT, ComparisonPolicy.recordsChanged()));
+    accountFilesMatchExceptAccount(2, runs);
   }
 
   /**
