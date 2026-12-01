@@ -53,14 +53,16 @@ The tests of a job are in the package of the same name under
 `src/test/java/carddemo/`:
 
 - **Characterization tests of a program:**
-  `<PROGRAM>VerifyTest.java`, for example `interest/CBACT04CVerifyTest.java`. They
+  `<PROGRAM>VerifyTest.java`, for example `posting/CBTRN02CVerifyTest.java`. They
   compare the Java with the oracle, which is the original COBOL compiled to run
-  off the mainframe. Each check in them is labeled with a business rule.
+  off the mainframe. Each check in them is labeled with a business rule. The
+  interest job's, `interest/CBACT04CVerifyTest.java`, run on the Java alone: the
+  original was retired for that job after one of its requirements was changed.
 - **A program's business rules, one sentence each:** `<Program>Rules.java` in the
   same folder. The interest job's are also collected as requirements on one page:
   [docs/requirements/interest.md](../docs/requirements/interest.md).
 - **Characterization tests of a whole job:**
-  `<Job>JobEquivalenceTest.java`. Each one
+  `<Job>JobEquivalenceTest.java`, for every job but INTCALC. Each one
   launches the job as it would run in production and compares its exit code, printed
   output and output files with the oracle on the same files.
 - **Other tests of a whole job:** `<Job>JobIntegrationTest.java`, including that
@@ -68,7 +70,7 @@ The tests of a job are in the package of the same name under
 - **A whole job on sample business days:** `<Job>JobSnapshotTest.java`. Shown for
   the interest job (INTCALC).
 - **Backtests, which replay recorded mainframe runs:** `<Job>BacktestTest.java`,
-  for POSTTRAN, INTCALC and CREASTMT.
+  for POSTTRAN and CREASTMT.
 - **The original COBOL used by the tests:** `src/test/cobol/mobuild/cbl`. Nine of
   the eleven files are AWS's, unchanged. In `CBEXPORT` and `CBIMPORT` one file
   declaration is changed: the export file's record key is declared as a field

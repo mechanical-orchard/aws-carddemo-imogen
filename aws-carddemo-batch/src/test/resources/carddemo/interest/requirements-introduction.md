@@ -6,8 +6,8 @@ transaction. It then adds the account's total interest to the account's balance.
 
 `INTCALC` is the job's name in the original mainframe application and `CBACT04C` is the name of
 the COBOL program the job runs. The requirements below say what the Java version does. They were
-written from its tests, which run the Java and the original program on the same input and
-compare the results.
+written from its tests, which ran the Java and the original program on the same input and
+compared the results until the original was retired for this job.
 
 ## What the job reads and writes
 
@@ -55,12 +55,11 @@ tests is labeled with the requirement it shows, so a failing check names the req
 longer holds.
 
 A requirement marked *kept as the original behaves* describes something the original program
-does that looks unintended. The Java does the same on purpose: the original is the specification
-here, and correcting it is a change in behavior for the business to decide. A requirement
+does that looks unintended. The Java does the same on purpose: the Java was written to match the
+original, and correcting it is a change in behavior for the business to decide. A requirement
 marked *differs from the original* describes something the Java does differently on purpose;
 [known differences](../known-differences.md) gives the reason.
 
 A requirement marked *changed from the original* is one the business decided to change after
 the Java replaced the original. From then on the requirement, not the original, says what is
-right: its tests check the Java against the figures written in them, and compare the Java with
-the original on everything else.
+right, and its tests check the Java against the figures written in them.

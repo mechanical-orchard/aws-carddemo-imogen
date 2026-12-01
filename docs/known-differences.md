@@ -256,4 +256,5 @@ is compared.
   reason, and the first 10 characters of its transaction id. Those characters are
   the run date the job is launched with: the recorded run was launched with
   `2022063000`, and the replay launches the job with the date in its definition,
-  `2022071800`. The sequence number that follows the date is compared.
+  `2022071800`. The sequence number that follows the date is compared. This replay was
+  removed when the original was retired for the job.
